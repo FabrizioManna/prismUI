@@ -1,0 +1,41 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+.tablist {
+  display: flex;
+  gap: var(--prism-tabs-gap, var(--prism-space-1));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  border-block-end: var(--prism-control-border-width) solid var(--prism-control-border);
+}
+.tablist[hidden] {
+  display: none;
+}
+:host([orientation='vertical']) {
+  display: flex;
+  gap: var(--prism-space-4);
+}
+:host([orientation='vertical']) .tablist {
+  flex-direction: column;
+  overflow-x: visible;
+  border-block-end: 0;
+  border-inline-end: var(--prism-control-border-width) solid var(--prism-control-border);
+}
+:host([variant='pill']) .tablist,
+:host([variant='segmented']) .tablist {
+  border: 0;
+}
+:host([variant='segmented']) .tablist {
+  padding: var(--prism-space-1);
+  border-radius: var(--prism-radius-lg);
+  background: var(--prism-glass-surface-solid-1);
+}
+.select {
+  display: block;
+  margin-block-end: var(--prism-space-2);
+}

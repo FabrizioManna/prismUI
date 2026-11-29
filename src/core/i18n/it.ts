@@ -21,4 +21,5 @@ export const it: PrismStrings = {
   moreInfo: 'Altre informazioni',
   cancel: 'Annulla',
   back: 'Indietro',
+  closeTab: 'Chiudi {label}',
 };

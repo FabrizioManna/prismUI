@@ -11,3 +11,4 @@ src/styles/surfaces.css
 src/tokens/source/
 # QA acceptance suites (owned by QA): Prettier mangles some lit templates in them
 src/components/**/prism-*.test.ts
+test/qa/contrast.ts

@@ -19,6 +19,7 @@ export const en = {
   moreInfo: 'More information',
   cancel: 'Cancel',
   back: 'Back',
+  closeTab: 'Close {label}',
 };
 
 export type PrismStrings = typeof en;
