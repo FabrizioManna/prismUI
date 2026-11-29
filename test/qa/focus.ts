@@ -47,6 +47,8 @@ export function addSentinels(container: Element): { before: HTMLButtonElement; a
   const after = document.createElement('button');
   after.textContent = 'after';
   after.setAttribute('data-qa-sentinel', 'after');
+  // axe target-size (WCAG 2.5.8): sentinels sit next to the component, so they must be at least 24x24px.
+  for (const b of [before, after]) b.style.cssText = 'min-width:24px;min-height:24px;';
   container.before(before);
   container.after(after);
   return { before, after };

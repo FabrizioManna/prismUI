@@ -134,16 +134,39 @@ describe('prism-tabs · nav mode (AC-TABS-09..14, QA supplementary)', () => {
     expect(rec.count(EV.change)).toBe(0);
   });
 
-  it('AC-TABS-12 a disabled link has aria-disabled, no href, and a click emits nothing', async () => {
+  it('AC-TABS-12 a disabled link stays focusable like in the pagination (Manager decision N-2a): aria-disabled="true", role="link", tabindex="0", no href; reachable with Tab; click, Enter and Space emit nothing and do not navigate; axe ok', async (ctx) => {
     const el = await navTabs();
+    // safety net only: the test frame must never navigate (the assertions below require no prism-navigate at all)
     cancelAll(el);
-    const a = link(el, 'archivio');
-    expect(a.getAttribute('aria-disabled')).toBe('true');
-    expect(a.hasAttribute('href')).toBe(false);
+    const tabEl = el.querySelector('prism-tab[name="archivio"]')!;
+    const d = tabEl.shadowRoot!.querySelector<HTMLElement>('[part~="base"]')!;
+    expect(d.getAttribute('aria-disabled')).toBe('true');
+    expect(d.getAttribute('role'), 'explicit role="link" (an <a> without href has no link role)').toBe('link');
+    expect(d.getAttribute('tabindex')).toBe('0');
+    expect(d.hasAttribute('href')).toBe(false);
+    const { before } = addSentinels(el);
+    before.focus();
+    const seen: string[] = [];
+    for (let i = 0; i < 4; i++) {
+      await tab();
+      seen.push(((deepActiveElement()?.getRootNode() as ShadowRoot).host as HTMLElement)?.getAttribute('name') ?? '');
+    }
+    expect(seen, 'Tab reaches the disabled link after the enabled ones').toEqual(['profilo', 'sicurezza', 'fatture', 'archivio']);
+    expect(deepActiveElement()).toBe(d);
+    const hash0 = location.hash;
     const rec = recordEvents();
-    await userEvent.click(a, { force: true });
+    await press('Enter');
+    await press('Space');
+    await userEvent.click(d, { force: true });
     await settle();
-    expect(own(rec, el, EV.navigate).length + rec.count(EV.change)).toBe(0);
+    expect(own(rec, el, EV.navigate).length + rec.count(EV.change), 'no prism-navigate / prism-change').toBe(0);
+    expect(location.hash, 'no navigation').toBe(hash0);
+    expect(el.value).toBe('profilo');
+    await expectNoAxeViolations(el.parentElement!);
+    requireChromium(ctx);
+    const ax = await axInfo(d);
+    expect(ax.role).toBe('link');
+    expect(String(ax.props.disabled)).toBe('true');
   });
 
   it('AC-TABS-13 keyboard: Tab goes through the enabled links in order with a visible focus ring; Enter emits prism-navigate; arrows emit nothing', async () => {

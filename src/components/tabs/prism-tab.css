@@ -43,13 +43,13 @@
   box-shadow: inset 0 0 0 calc(2 * var(--prism-focus-ring-width)) var(--prism-focus-ring-inner);
 }
 /* Nav mode: the link is the focus target. */
-a.base {
+.base.link {
   text-decoration: none;
 }
-a.base:focus {
+.base.link:focus {
   outline: none;
 }
-a.base:focus-visible {
+.base.link:focus-visible {
   outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
   outline-offset: calc(-1 * var(--prism-focus-ring-width));
   box-shadow: inset 0 0 0 calc(2 * var(--prism-focus-ring-width)) var(--prism-focus-ring-inner);

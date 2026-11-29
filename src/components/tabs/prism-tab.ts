@@ -70,15 +70,34 @@ export class PrismTab extends PrismElement {
   };
 
   override render() {
+    const content = html`<slot name="prefix"></slot> <span class="label"><slot></slot></span>
+      <slot name="suffix"></slot>`;
+    // A disabled link stays discoverable, like the pagination edges (BUG-TABS-01, Manager decision N-2a):
+    // an <a> without href with role="link" + aria-disabled, focusable; prism-tabs ignores its activation.
+    /* eslint-disable lit-a11y/no-redundant-role -- an <a> without href has no implicit link role */
+    if (this.nav && this.disabled)
+      return html`<a
+        part="base"
+        class="base link"
+        href=${nothing}
+        role="link"
+        tabindex="0"
+        aria-disabled="true"
+        aria-current=${this.selected ? 'page' : nothing}
+        @keydown=${(e: KeyboardEvent) => {
+          if (e.key === ' ' || e.key === 'Enter') e.preventDefault();
+        }}
+        >${content}</a
+      >`;
+    /* eslint-enable lit-a11y/no-redundant-role */
     if (this.nav)
       return html`<a
         part="base"
-        class="base"
-        href=${this.disabled || !this.href ? nothing : this.href}
+        class="base link"
+        href=${this.href || nothing}
         aria-current=${this.selected ? 'page' : nothing}
-        aria-disabled=${this.disabled ? 'true' : nothing}
-        ><slot name="prefix"></slot> <span class="label"><slot></slot></span> <slot name="suffix"></slot
-      ></a>`;
+        >${content}</a
+      >`;
     return html`<div part="base" class="base">
       <slot name="prefix"></slot> <span class="label"><slot></slot></span> <slot name="suffix"></slot> ${
         this.closable
