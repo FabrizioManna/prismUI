@@ -29,6 +29,10 @@ export const en = {
   lastPage: 'Last page',
   rowsPerPage: 'Rows per page',
   goToPage: 'Go to page',
+  closeAlert: 'Dismiss alert',
+  prefixInfo: 'Information:',
+  prefixSuccess: 'Success:',
+  prefixWarning: 'Warning:',
 };
 
 export type PrismStrings = typeof en;

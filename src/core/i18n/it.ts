@@ -31,4 +31,8 @@ export const it: PrismStrings = {
   lastPage: 'Ultima pagina',
   rowsPerPage: 'Righe per pagina',
   goToPage: 'Vai alla pagina',
+  closeAlert: 'Chiudi avviso',
+  prefixInfo: 'Informazione:',
+  prefixSuccess: 'Operazione riuscita:',
+  prefixWarning: 'Attenzione:',
 };

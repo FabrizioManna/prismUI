@@ -9,10 +9,12 @@ import {
   ChevronsLeft,
   ChevronsRight,
   CircleAlert,
+  CircleCheck,
   Eye,
   EyeOff,
   Info,
   Minus,
+  TriangleAlert,
   X,
 } from 'lucide-static';
 import { PrismElement } from '../../core/prism-element.js';
@@ -96,6 +98,8 @@ PrismIcon.register({
   'prism:chevrons-left': ChevronsLeft,
   'prism:chevrons-right': ChevronsRight,
   'prism:alert': CircleAlert,
+  'prism:circle-check': CircleCheck,
+  'prism:triangle-alert': TriangleAlert,
   'prism:info': Info,
   'prism:eye': Eye,
   'prism:eye-off': EyeOff,

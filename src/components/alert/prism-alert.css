@@ -1,0 +1,109 @@
+@import '../../styles/theme.css';
+
+:host {
+  --_bg: var(--prism-color-info-subtle);
+  --_fg: var(--prism-color-info-on-subtle);
+  --_accent: var(--prism-color-info);
+  display: block;
+}
+:host([hidden]) {
+  display: none;
+}
+:host([variant='success']) {
+  --_bg: var(--prism-color-success-subtle);
+  --_fg: var(--prism-color-success-on-subtle);
+  --_accent: var(--prism-color-success);
+}
+:host([variant='warning']) {
+  --_bg: var(--prism-color-warning-subtle);
+  --_fg: var(--prism-color-warning-on-subtle);
+  --_accent: var(--prism-color-warning);
+}
+:host([variant='danger']) {
+  --_bg: var(--prism-color-danger-subtle);
+  --_fg: var(--prism-color-danger-on-subtle);
+  --_accent: var(--prism-color-danger);
+}
+.base {
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--prism-space-3);
+  box-sizing: border-box;
+  padding: var(--prism-alert-padding, var(--prism-space-4));
+  border: var(--prism-control-border-width) solid var(--prism-alert-border-color, var(--_accent));
+  border-radius: var(--prism-alert-radius, var(--prism-radius-lg));
+  background: var(--prism-alert-bg, var(--_bg));
+  color: var(--prism-alert-color, var(--_fg));
+  font-size: var(--prism-text-sm);
+  line-height: 1.5;
+}
+:host([layout='banner']) .base {
+  border-inline-width: 0;
+  border-radius: 0;
+}
+.icon {
+  display: inline-flex;
+  flex: none;
+  padding-block-start: 0.125rem;
+  /* The intent fill (--_accent) is under 3:1 on the dark -subtle surfaces: the icon uses the text colour. */
+  color: var(--prism-alert-accent-color, var(--_fg));
+  font-size: var(--prism-alert-icon-size, 1.25rem);
+}
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--prism-space-3);
+  min-inline-size: 0;
+}
+.heading {
+  display: block;
+  font-weight: var(--prism-weight-semibold);
+}
+.message ::slotted(*) {
+  margin: 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--prism-space-2);
+}
+.actions[hidden] {
+  display: none;
+}
+/* From sm (container) the actions go on the text row. */
+@container (min-width: 640px) {
+  .content {
+    flex-direction: row;
+    align-items: center;
+  }
+  .text {
+    flex: 1;
+  }
+}
+.close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: var(--prism-target-min);
+  min-block-size: var(--prism-target-min);
+  margin: calc(-1 * var(--prism-space-2));
+  padding: 0;
+  border: 0;
+  border-radius: var(--prism-radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--prism-glass-surface-solid-2);
+}
+.close:focus {
+  outline: none;
+}
+.close:focus-visible {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  box-shadow: 0 0 0 calc(2 * var(--prism-focus-ring-width)) var(--prism-focus-ring-inner);
+}
