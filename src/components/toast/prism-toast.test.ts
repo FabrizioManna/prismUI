@@ -149,6 +149,25 @@ describe('prism-toast-region', () => {
     expectEventContract(rec.log);
   });
 
+  it('AC-TOAST-02b screen-reader prefix per variant (DOC-12, decided): "Informazione:", "Operazione riuscita:", "Attenzione:" in the polite region, "Errore:" in the assertive one, and the same sr-only prefix inside each toast', async () => {
+    const r = await regionOf(
+      [
+        { id: 'i', variant: 'info', message: 'Uno.' },
+        { id: 's', variant: 'success', message: 'Due.' },
+        { id: 'w', variant: 'warning', message: 'Tre.' },
+      ],
+      { maxVisible: 4 },
+    );
+    await setProps(r, { toasts: [...r.toasts, { id: 'd', variant: 'danger', message: 'Quattro.' }] });
+    const polite = flatText(part(r, 'live-polite'));
+    expect(polite).toContain('Informazione: Uno.');
+    expect(polite).toContain('Operazione riuscita: Due.');
+    expect(polite).toContain('Attenzione: Tre.');
+    expect(flatText(part(r, 'live-assertive'))).toContain('Errore: Quattro.');
+    const prefixes = toasts(r).map((t) => flatText(t.shadowRoot!.querySelector('.sr-only')!));
+    expect(prefixes).toEqual(['Informazione:', 'Operazione riuscita:', 'Attenzione:', 'Errore:']);
+  });
+
   it('AC-TOAST-03 a toast appearing does not move document.activeElement', async () => {
     const r = await regionOf([]);
     const b = outsideButton();
