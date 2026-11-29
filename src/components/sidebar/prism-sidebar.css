@@ -1,0 +1,146 @@
+@import '../../styles/theme.css';
+
+/* Mobile first: below `breakpoint` the host takes no space (drawer in the top layer, bottom bar fixed). */
+:host {
+  display: contents;
+}
+.base {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: var(--prism-sidebar-width, var(--_width));
+  block-size: 100%;
+  min-block-size: 0;
+  border-inline-end: var(--prism-control-border-width) solid var(--prism-control-border);
+  background: var(--prism-sidebar-surface, var(--prism-glass-surface-solid-2));
+  color: var(--prism-color-text-primary);
+  -webkit-backdrop-filter: var(
+    --prism-glass-nested,
+    blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate))
+  );
+  backdrop-filter: var(--prism-glass-nested, blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate)));
+  transition: inline-size var(--prism-duration-normal) var(--prism-ease-standard);
+}
+:host([position='end']) .base {
+  border-inline-end: 0;
+  border-inline-start: var(--prism-control-border-width) solid var(--prism-control-border);
+}
+.base[data-collapsed='true'] {
+  inline-size: var(--prism-sidebar-width-collapsed, calc(18 * var(--prism-space-unit)));
+}
+/* One blur level per area. */
+.base > *,
+.bottom-bar > *,
+.drawer-content > * {
+  --prism-glass-nested: none;
+}
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--prism-space-2);
+  min-block-size: var(--prism-navbar-height);
+  padding: var(--prism-space-2) var(--prism-space-3);
+}
+.header-slot {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.base[data-collapsed='true'] .header {
+  flex-direction: column;
+  padding-inline: var(--prism-space-2);
+}
+.collapse {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--prism-target-min-touch);
+  block-size: var(--prism-target-min-touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--prism-radius-md);
+  background: transparent;
+  color: var(--prism-color-text-secondary);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.collapse:hover {
+  background: var(--prism-color-primary-subtle);
+  color: var(--prism-color-text-primary);
+}
+.nav {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--prism-space-1);
+  min-block-size: 0;
+  padding: var(--prism-space-2) var(--prism-space-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Collapsed: flyouts must escape the column. */
+.base[data-collapsed='true'] .nav {
+  padding-inline: var(--prism-space-2);
+  overflow: visible;
+}
+.footer {
+  flex: none;
+  padding: var(--prism-space-2) var(--prism-space-3);
+}
+.drawer {
+  --prism-modal-drawer-size: min(85vw, var(--prism-sidebar-width, 20rem));
+}
+.drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prism-space-2);
+}
+.drawer-content .nav {
+  padding: 0;
+  overflow: visible;
+}
+.drawer-content .footer {
+  padding: 0;
+}
+/* Bottom bar: up to 5 items (groups are left out), 44×44 targets above the home indicator. */
+.bottom-bar {
+  position: fixed;
+  z-index: var(--prism-sidebar-z, var(--prism-z-sidebar));
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: flex;
+  justify-content: space-around;
+  gap: var(--prism-space-1);
+  box-sizing: border-box;
+  padding: var(--prism-space-1) max(var(--prism-space-2), env(safe-area-inset-right, 0px))
+    max(var(--prism-space-1), env(safe-area-inset-bottom, 0px))
+    max(var(--prism-space-2), env(safe-area-inset-left, 0px));
+  border-block-start: var(--prism-control-border-width) solid var(--prism-control-border);
+  background: var(--prism-sidebar-surface, var(--prism-glass-surface-solid-4));
+}
+.bottom-bar ::slotted(*) {
+  flex: 1 1 0;
+  max-inline-size: 7rem;
+}
+.bottom-bar ::slotted(prism-sidebar-group),
+.bottom-bar ::slotted(prism-sidebar-item:nth-of-type(n + 6)),
+.bottom-bar ::slotted(:not(prism-sidebar-item)) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .base {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .base,
+  .bottom-bar {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .collapse {
+    border: 1px solid ButtonText;
+  }
+}

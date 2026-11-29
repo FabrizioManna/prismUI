@@ -1,0 +1,8 @@
+.base[data-layout='panel'],
+.base[data-layout='rail'] {
+  min-block-size: var(--prism-sidebar-item-height, var(--prism-target-min-touch));
+}
+.base[data-layout='panel'][aria-current='page'],
+.base[data-layout='rail'][aria-current='page'] {
+  background: var(--prism-sidebar-item-current-bg, var(--prism-color-primary-subtle));
+}

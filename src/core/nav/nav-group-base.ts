@@ -1,7 +1,7 @@
 import { html, type PropertyValues } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { ContextConsumer } from '@lit/context';
+import { ContextConsumer, ContextProvider } from '@lit/context';
 import { PrismElement } from '../prism-element.js';
 import { IdController } from '../controllers/id-controller.js';
 import { DEFAULT_NAV_CONTEXT, prismNavContext, type PrismNavContext } from './nav-context.js';
@@ -32,6 +32,11 @@ export abstract class PrismNavGroupBase extends PrismElement {
 
   @state() protected nav: PrismNavContext = DEFAULT_NAV_CONTEXT;
   protected readonly ids = new IdController(this);
+  /** Items inside a flyout are a vertical list with labels; inline groups pass the parent layout through. */
+  private readonly provider = new ContextProvider(this, {
+    context: prismNavContext,
+    initialValue: DEFAULT_NAV_CONTEXT,
+  });
   private hoverTimer: ReturnType<typeof setTimeout> | undefined;
   private restoreFocus = false;
 
@@ -108,6 +113,7 @@ export abstract class PrismNavGroupBase extends PrismElement {
   }
 
   protected override willUpdate(changed: PropertyValues<this>): void {
+    this.provider.setValue({ ...this.nav, layout: this.flyout ? 'panel' : this.nav.layout });
     if (changed.has('expanded') && !this.expanded && changed.get('expanded') === true) {
       const panel = this.renderRoot?.querySelector('[part~="panel"]');
       const active = deepActive();

@@ -15,6 +15,10 @@ import {
   Info,
   Menu,
   Minus,
+  PanelLeftClose,
+  PanelLeftOpen,
+  PanelRightClose,
+  PanelRightOpen,
   TriangleAlert,
   X,
 } from 'lucide-static';
@@ -106,6 +110,10 @@ PrismIcon.register({
   'prism:eye-off': EyeOff,
   'prism:menu': Menu,
   'prism:minus': Minus,
+  'prism:panel-left-close': PanelLeftClose,
+  'prism:panel-left-open': PanelLeftOpen,
+  'prism:panel-right-close': PanelRightClose,
+  'prism:panel-right-open': PanelRightOpen,
   'prism:x': X,
 });
 
