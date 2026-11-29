@@ -33,6 +33,8 @@ export const en = {
   prefixInfo: 'Information:',
   prefixSuccess: 'Success:',
   prefixWarning: 'Warning:',
+  notifications: 'Notifications',
+  closeToast: 'Dismiss notification',
 };
 
 export type PrismStrings = typeof en;

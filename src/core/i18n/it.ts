@@ -35,4 +35,6 @@ export const it: PrismStrings = {
   prefixInfo: 'Informazione:',
   prefixSuccess: 'Operazione riuscita:',
   prefixWarning: 'Attenzione:',
+  notifications: 'Notifiche',
+  closeToast: 'Chiudi notifica',
 };

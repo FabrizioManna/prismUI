@@ -1,0 +1,52 @@
+@import '../../styles/theme.css';
+
+/* The host is a manual popover (top layer): reset the UA popover box and place it by position. */
+:host {
+  position: fixed;
+  inset: auto;
+  z-index: var(--prism-z-toast, auto);
+  box-sizing: border-box;
+  inline-size: var(--prism-toast-width, 24rem);
+  max-inline-size: calc(100vw - 2 * var(--prism-toast-region-offset, var(--prism-space-4)));
+  block-size: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  pointer-events: none;
+}
+:host([position^='top']) {
+  inset-block-start: var(--prism-toast-region-offset, var(--prism-space-4));
+}
+:host(:not([position^='top'])) {
+  inset-block-end: var(--prism-toast-region-offset, var(--prism-space-4));
+}
+:host([position$='start']) {
+  inset-inline-start: var(--prism-toast-region-offset, var(--prism-space-4));
+}
+:host([position$='end']),
+:host(:not([position])) {
+  inset-inline-end: var(--prism-toast-region-offset, var(--prism-space-4));
+}
+:host([position$='center']) {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+/* Below sm (set from a MediaQueryController): bottom, full width, above the safe area. */
+:host([data-compact]) {
+  inset: auto 0 0;
+  inline-size: auto;
+  max-inline-size: none;
+  margin: 0;
+  padding: var(--prism-space-4) var(--prism-space-4) calc(var(--prism-space-4) + env(safe-area-inset-bottom, 0px));
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prism-toast-region-gap, var(--prism-space-2));
+}
+:host(:not([position^='top'])) .list {
+  flex-direction: column-reverse;
+}

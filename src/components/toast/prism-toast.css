@@ -1,0 +1,107 @@
+@import '../../styles/theme.css';
+
+:host {
+  --_accent: var(--prism-color-info);
+  --_icon: var(--prism-color-info-on-subtle);
+  display: block;
+  pointer-events: auto;
+}
+:host([variant='success']) {
+  --_accent: var(--prism-color-success);
+  --_icon: var(--prism-color-success-on-subtle);
+}
+:host([variant='warning']) {
+  --_accent: var(--prism-color-warning);
+  --_icon: var(--prism-color-warning-on-subtle);
+}
+:host([variant='danger']) {
+  --_accent: var(--prism-color-danger);
+  --_icon: var(--prism-color-danger-on-subtle);
+}
+.base {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--prism-space-3);
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--prism-space-3) var(--prism-space-3) var(--prism-space-3) var(--prism-space-4);
+  border: var(--prism-control-border-width) solid var(--prism-control-border);
+  border-inline-start: 4px solid var(--prism-toast-accent-color, var(--_accent));
+  border-radius: var(--prism-toast-radius, var(--prism-radius-lg));
+  background: var(--prism-toast-surface, var(--prism-glass-surface-solid-3));
+  box-shadow: var(--prism-shadow-3);
+  color: var(--prism-color-text-primary);
+  font-size: var(--prism-text-sm);
+  line-height: 1.5;
+  touch-action: pan-y;
+}
+.base:focus {
+  outline: none;
+}
+.base:focus-visible {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  box-shadow: 0 0 0 calc(2 * var(--prism-focus-ring-width)) var(--prism-focus-ring-inner);
+}
+.icon {
+  display: inline-flex;
+  flex: none;
+  padding-block-start: 0.125rem;
+  /* Intent text colour: the intent fills are under 3:1 on the dark surfaces (see prism-alert). */
+  color: var(--_icon);
+  font-size: 1.25rem;
+}
+.text {
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: 0.125rem;
+}
+.heading {
+  display: block;
+  font-weight: var(--prism-weight-semibold);
+}
+.message {
+  color: var(--prism-color-text-secondary);
+}
+.action,
+.close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--prism-target-min);
+  border: 0;
+  border-radius: var(--prism-radius-md);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.action {
+  padding: 0 var(--prism-space-2);
+  color: var(--prism-color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: var(--prism-weight-semibold);
+}
+.close {
+  min-inline-size: var(--prism-target-min);
+  padding: 0;
+  color: var(--prism-color-text-secondary);
+}
+.action:hover,
+.close:hover {
+  background: var(--prism-glass-surface-solid-2);
+}
+.action:focus,
+.close:focus {
+  outline: none;
+}
+.action:focus-visible,
+.close:focus-visible {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  box-shadow: 0 0 0 calc(2 * var(--prism-focus-ring-width)) var(--prism-focus-ring-inner);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .base {
+    transition: translate var(--prism-duration-fast) ease-out;
+  }
+}
