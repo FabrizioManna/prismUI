@@ -185,7 +185,7 @@ What counts as state (always a property you own): `value`, `checked`, `indetermi
 
 Consequences:
 
-- Overlays (modal, menu, dropdown, select popup…) open and close **only** through the `open` property. There are no `show()`/`hide()`/`toggle()` methods. The one deliberate exception is `prism-tooltip`: its visibility follows hover and focus, so it applies its own requests unless you call `preventDefault()` on them; `open` can still force it visible.
+- Overlays (modal, menu, dropdown, select popup…) open and close **only** through the `open` property. There are no `show()`/`hide()`/`toggle()` methods. This includes `prism-tooltip`: hover, focus, tap and Esc only emit requests. If you don't want to handle them, attach `new PrismTooltipController(tooltip)`, which applies every request that was not canceled with `preventDefault()`.
 - The datatable does not sort, filter or paginate on its own; the select does not filter its options on its own.
 - A text field that receives no update restores `value` on commit; a slider thumb snaps back to `value` on release.
 
@@ -214,7 +214,7 @@ modal.addEventListener('prism-close-request', (event) => {
 }, { capture: true }); // runs before the owner's listener on an ancestor
 ```
 
-The exception is `prism-close-request` with `detail.forced: true`: the browser has already closed the dialog, the event is not cancelable and you must set `open = false`. `prism-navigate` is cancelable so that an SPA router can intercept the link. `prism-tooltip` is the only overlay that applies its own requests, so there `preventDefault()` has a direct effect. Everything else (`prism-change`, `prism-*-change`, drafts, notifications, actions) is **not** cancelable: to refuse a value, just don't update the property.
+The exception is `prism-close-request` with `detail.forced: true`: the browser has already closed the dialog, the event is not cancelable and you must set `open = false`. `prism-navigate` is cancelable so that an SPA router can intercept the link. No overlay applies its own requests (the tooltip included); `PrismTooltipController` honours `preventDefault()` when it applies them for you. Everything else (`prism-change`, `prism-*-change`, drafts, notifications, actions) is **not** cancelable: to refuse a value, just don't update the property.
 
 **Event order.** Everything in one interaction is **synchronous**: `prism-input` → native `input` for drafts; `prism-change` → `input` → `change` for discrete controls (checkbox, switch, radio, select, slider steps); `prism-change` → `change` for the commit of a text field (blur or Enter; `input` already fired on each keystroke). The native event always comes **after** the matching `prism-*` event. Native events never fire for property changes from code, nor for form reset and restore. Notifications (`prism-open`, `prism-close`) fire later, when the transition has finished. Event `detail` types are exported as `Prism<Name>Detail`.
 

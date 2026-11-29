@@ -15,9 +15,9 @@ type Side = 'top' | 'bottom' | 'start' | 'end';
 /**
  * Tooltip (short, non-interactive description of a trigger) and toggletip (`interaction="toggle"`).
  *
- * Motivated exception to the controlled model (architecture §6.12): visibility follows hover and focus, so the
- * tooltip **applies its own requests** unless `preventDefault()` cancels them (`prism-open-request` /
- * `prism-close-request` are cancelable and the cancel has direct effect). `open` can still be set to force it.
+ * Controlled like every overlay (Manager decision, 29/11): hover, focus, tap and Esc only emit
+ * `prism-open-request` / `prism-close-request`; the tooltip is visible only while its owner keeps `open` true.
+ * `PrismTooltipController` (optional) applies the requests for consumers that do not want to handle them.
  * Hover only with a fine pointer; on touch it is a toggletip (tap opens, tap again / tap outside / Esc / blur close),
  * with no timers. Esc closes it without moving focus and does not reach a parent modal.
  *
@@ -47,8 +47,8 @@ export class PrismTooltip extends PrismElement {
   @property() for = '';
   @property({ reflect: true }) placement = 'top';
   @property() mode: 'description' | 'label' = 'description';
-  @property({ type: Number, attribute: 'show-delay' }) showDelay = 400;
-  @property({ type: Number, attribute: 'hide-delay' }) hideDelay = 150;
+  @property({ type: Number, attribute: 'show-delay' }) showDelay = 300;
+  @property({ type: Number, attribute: 'hide-delay' }) hideDelay = 100;
   @property({ type: Number }) distance = 8;
   @property({ attribute: 'max-width' }) maxWidth = '280px';
   @property({ reflect: true }) interaction: 'hover' | 'toggle' = 'hover';
@@ -67,6 +67,11 @@ export class PrismTooltip extends PrismElement {
   /** Opened by a tap or the toggletip: only tap, tap outside, Esc or blur close it (no timers). */
   private sticky = false;
   private lastPointerType = 'mouse';
+  private outsideTapped = false;
+
+  private get isActionTrigger(): boolean {
+    return !!this.trigger?.matches('button, a[href], [role="button"], input, select');
+  }
 
   private get text(): string {
     const slotted = Array.from(this.querySelectorAll('[slot="content"]'))
@@ -96,20 +101,15 @@ export class PrismTooltip extends PrismElement {
     clearTimeout(this.hideTimer);
   }
 
-  /** Emits the request and, unless canceled, applies it (architecture §6.12 exception). */
-  private request(kind: 'open' | 'close', reason: PrismOverlayReason) {
+  /** Emits the request only; the owner (or `PrismTooltipController`) updates `open`. */
+  private request(kind: 'open' | 'close', reason: PrismOverlayReason): boolean {
     clearTimeout(this.showTimer);
     clearTimeout(this.hideTimer);
     if (kind === 'open') {
-      if (this.disabled || this.open || !this.text) return;
-      if (this.overlay.requestOpen(reason)) this.open = true;
-    } else {
-      if (!this.open) return;
-      if (this.overlay.requestClose(reason)) {
-        this.open = false;
-        this.sticky = false;
-      }
+      if (this.disabled || this.open || !this.text) return false;
+      return this.overlay.requestOpen(reason);
     }
+    return this.overlay.requestClose(reason);
   }
 
   // Trigger wiring -------------------------------------------------------------------------------------------------
@@ -158,6 +158,8 @@ export class PrismTooltip extends PrismElement {
       if (!this.descNode) {
         this.descNode = document.createElement('span');
         this.descNode.setAttribute('data-prism-tooltip-text', '');
+        // Slotted into a hidden slot: an unslotted child is outside the flat tree and some engines drop it from naming.
+        this.descNode.slot = 'prism-tooltip-text';
         this.descNode.hidden = true;
         this.descNode.id = this.ids.id('text');
         this.append(this.descNode);
@@ -172,6 +174,7 @@ export class PrismTooltip extends PrismElement {
 
   private onTriggerPointerDown = (e: PointerEvent) => {
     this.lastPointerType = e.pointerType || 'mouse';
+    this.outsideTapped = false;
   };
 
   private onEnter = (e: PointerEvent) => {
@@ -190,10 +193,16 @@ export class PrismTooltip extends PrismElement {
 
   private onFocusIn = () => {
     if (this.interaction === 'toggle') return;
+    // Focus caused by a touch/pen pointerdown emits nothing: the tap (click) decides.
+    if (this.lastPointerType === 'touch' || this.lastPointerType === 'pen') return;
     this.request('open', 'focus');
   };
 
   private onFocusOut = () => {
+    if (this.outsideTapped) {
+      this.outsideTapped = false;
+      return;
+    }
     if (this.interaction === 'toggle' && !this.open) return;
     this.request('close', 'blur');
   };
@@ -205,21 +214,18 @@ export class PrismTooltip extends PrismElement {
     if (this.interaction !== 'toggle') {
       if (!touch) return;
       // A trigger with an action of its own runs it: the tooltip does not open (its text is in the label).
-      if (this.trigger?.matches('button, a[href], [role="button"], input, select')) return;
+      if (this.isActionTrigger) return;
     }
     if (this.open) this.request('close', 'tap');
-    else {
-      this.sticky = true;
-      this.request('open', 'tap');
-      if (!this.open) this.sticky = false;
-    }
+    else this.sticky = this.request('open', 'tap');
   };
 
   private onDocumentPointerDown = (e: PointerEvent) => {
     if (!this.open || !this.sticky) return;
     const path = e.composedPath();
     if (path.includes(this) || (this.trigger && path.includes(this.trigger))) return;
-    this.request('close', 'tap-outside');
+    // The blur caused by the same tap must not emit a second request.
+    this.outsideTapped = this.request('close', 'tap-outside');
   };
 
   private onDocumentKeydown = (e: KeyboardEvent) => {
@@ -229,6 +235,11 @@ export class PrismTooltip extends PrismElement {
     e.stopImmediatePropagation();
     this.request('close', 'escape');
   };
+
+  protected override willUpdate(changed: PropertyValues<this>): void {
+    super.willUpdate(changed);
+    if (changed.has('open') && !this.open) this.sticky = false;
+  }
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
@@ -289,7 +300,7 @@ export class PrismTooltip extends PrismElement {
               <prism-icon name="prism:info"></prism-icon>
             </button>`
           : html`<slot name="trigger" @slotchange=${() => this.requestUpdate()}></slot>`
-      }
+      } <slot name="prism-tooltip-text" hidden></slot>
       <div
         part="tooltip"
         class="tooltip"

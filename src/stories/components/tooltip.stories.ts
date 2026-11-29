@@ -5,9 +5,11 @@ import '../../components/tooltip/define.js';
 import '../../components/button/define.js';
 import type { PrismTooltip } from '../../components/tooltip/prism-tooltip.js';
 
+const apply = (e: Event) => ((e.currentTarget as PrismTooltip).open = e.type === 'prism-open-request');
+
 /**
- * Tooltip: shown on hover (fine pointer) and focus, hidden on leave, blur and Esc. Unlike the other overlays it
- * applies its own requests; call `preventDefault()` on `prism-open-request` / `prism-close-request` to veto them.
+ * Controlled tooltip: hover (fine pointer), focus, tap and Esc emit `prism-open-request` / `prism-close-request`;
+ * the owner applies them to `open` (here inline; `PrismTooltipController` does the same for you).
  * On touch it behaves as a toggletip. `interaction="toggle"` renders its own 44px "More information" button.
  */
 const meta: Meta = {
@@ -24,7 +26,13 @@ const meta: Meta = {
   },
   render: (a) =>
     html`<div style="padding: 4rem; text-align: center">
-      <prism-tooltip content=${a['content']} placement=${a['placement']} mode=${a['mode']}>
+      <prism-tooltip
+        content=${a['content']}
+        placement=${a['placement']}
+        mode=${a['mode']}
+        @prism-open-request=${apply}
+        @prism-close-request=${apply}
+      >
         <prism-button slot="trigger">Save</prism-button>
       </prism-tooltip>
     </div>`,
@@ -44,6 +52,12 @@ export const Default: Story = {
 export const Toggletip: Story = {
   render: () =>
     html`<div style="padding: 4rem">
-      Shipping cost <prism-tooltip interaction="toggle" content="Free above 50 €, otherwise 4.90 €."></prism-tooltip>
+      Shipping cost
+      <prism-tooltip
+        interaction="toggle"
+        content="Free above 50 €, otherwise 4.90 €."
+        @prism-open-request=${apply}
+        @prism-close-request=${apply}
+      ></prism-tooltip>
     </div>`,
 };
