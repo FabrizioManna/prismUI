@@ -1,4 +1,4 @@
-import { html, unsafeCSS, type PropertyValues } from 'lit';
+import { html, nothing, unsafeCSS, type PropertyValues } from 'lit';
 import { property } from 'lit/decorators.js';
 import { PrismElement } from '../../core/prism-element.js';
 import { IdController } from '../../core/controllers/id-controller.js';
@@ -21,12 +21,20 @@ const BELOW_SM = '(max-width: 639.98px)';
  * Mobile first: the tablist scrolls horizontally (the active tab is kept in view); with `mobile="select"` below
  * `sm` the tabs become a `prism-select` that emits the same `prism-change`.
  *
+ * Nav mode (`nav`): the tabs are links (`href`) inside a `<nav aria-label>`, not the APG Tabs pattern: no
+ * `tablist`/`tab`, no panels (default slot not rendered), every link is a Tab stop. The current link has
+ * `aria-current="page"`, which follows `value` only (empty or invalid → no current link). Activating a link emits
+ * `prism-navigate { href, originalEvent, index }` (cancelable: an SPA router calls `preventDefault()` and then sets
+ * `value`); no `prism-change`. With `mobile="select"` below `sm` choosing an option emits the same
+ * `prism-navigate` and, if not cancelled, navigates to its `href`.
+ *
  * @summary Accessible glass tabs.
  * @slot nav - `prism-tab` elements (children `prism-tab` are assigned automatically).
  * @slot - `prism-tab-panel` elements.
  * @fires prism-change - Proposed tab: `{ value, previousValue, reason: 'click' | 'keyboard' | 'select' }`.
  * @fires prism-remove - Close of a closable tab: `{ name }`.
- * @csspart tablist - The `role="tablist"` container.
+ * @fires prism-navigate - Nav mode: a link was activated, `{ href, originalEvent, index }` (cancelable).
+ * @csspart tablist - The `role="tablist"` container (the `<nav>` in nav mode).
  * @csspart select - The `prism-select` (mobile="select" below sm).
  * @cssprop --prism-tabs-indicator-color - Selected indicator colour.
  * @cssprop --prism-tabs-indicator-height - Selected indicator thickness.
@@ -44,6 +52,8 @@ export class PrismTabs extends PrismElement {
   @property({ reflect: true }) size: PrismSize = 'md';
   @property() label = '';
   @property() mobile: 'scroll' | 'select' = 'scroll';
+  /** Navigation mode: tabs are links with `aria-current="page"` (no tablist, no panels). */
+  @property({ type: Boolean, reflect: true }) nav = false;
 
   private readonly ids = new IdController(this);
   private readonly belowSm = new MediaQueryController(this, BELOW_SM);
@@ -70,6 +80,7 @@ export class PrismTabs extends PrismElement {
   private get current(): string {
     const tabs = this.tabs;
     if (tabs.some((t) => t.name === this.value)) return this.value;
+    if (this.nav) return '';
     return tabs.find((t) => !t.disabled)?.name ?? '';
   }
   private get useSelect(): boolean {
@@ -98,15 +109,26 @@ export class PrismTabs extends PrismElement {
     if (tab) this.lastFocused = { tab, index: this.tabs.indexOf(tab) };
   };
 
+  private navigate(tab: PrismTab, originalEvent?: Event): boolean {
+    return this.emit('prism-navigate', { href: tab.href, originalEvent, index: this.tabs.indexOf(tab) });
+  }
+
   private onClick = (e: MouseEvent) => {
     const tab = this.tabFrom(e);
+    if (this.nav) {
+      if (!tab || tab.disabled || !tab.href || e.defaultPrevented) return;
+      // Modified clicks (new tab/window) are left to the browser.
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!this.navigate(tab, e)) e.preventDefault();
+      return;
+    }
     if (!tab || tab.disabled) return;
     this.propose(tab.name, 'click');
   };
 
   private onKeydown = (e: KeyboardEvent) => {
     const tab = this.tabFrom(e);
-    if (!tab) return;
+    if (!tab || this.nav) return;
     const tabs = this.tabs;
     const enabled = tabs.filter((t) => !t.disabled);
     const rtl = getComputedStyle(this).direction === 'rtl';
@@ -179,9 +201,20 @@ export class PrismTabs extends PrismElement {
     const tabs = this.tabs;
     const panels = this.panels;
     const focused = tabs.find((t) => t.matches(':focus'));
+    if (this.nav) {
+      for (const t of tabs) {
+        if (!t.slot) t.slot = 'nav';
+        t.nav = true;
+        t.selected = t.name === current;
+        t.removeAttribute('tabindex');
+        t.removeAttribute('aria-controls');
+      }
+      return;
+    }
     for (const t of tabs) {
       if (!t.slot) t.slot = 'nav';
       if (!t.id) t.id = this.ids.id(`tab-${t.name}`);
+      t.nav = false;
       t.selected = t.name === current;
       if (!focused) t.tabIndex = t.selected ? 0 : -1;
       const p = panels.find((x) => x.name === t.name);
@@ -205,7 +238,13 @@ export class PrismTabs extends PrismElement {
   private onSelectChange = (e: CustomEvent<{ value: string | string[] }>) => {
     e.stopPropagation();
     const v = e.detail.value;
-    this.propose(Array.isArray(v) ? (v[0] ?? '') : v, 'select');
+    const name = Array.isArray(v) ? (v[0] ?? '') : v;
+    if (this.nav) {
+      const tab = this.tabs.find((t) => t.name === name);
+      if (tab?.href && name !== this.current && this.navigate(tab, e)) window.location.assign(tab.href);
+      return;
+    }
+    this.propose(name, 'select');
   };
 
   override render() {
@@ -233,17 +272,22 @@ export class PrismTabs extends PrismElement {
             </prism-select>`
           : ''
       }
-      <div
-        part="tablist"
-        class="tablist"
-        role="tablist"
-        aria-label=${this.label}
-        aria-orientation=${this.orientation}
-        ?hidden=${select}
-      >
-        <slot name="nav" @slotchange=${this.onNavSlotChange}></slot>
-      </div>
-      <slot @slotchange=${this.onDefaultSlotChange}></slot>`;
+      ${
+        this.nav
+          ? html`<nav part="tablist" class="tablist" aria-label=${this.label || nothing} ?hidden=${select}>
+              <slot name="nav" @slotchange=${this.onNavSlotChange}></slot>
+            </nav>`
+          : html`<div
+              part="tablist"
+              class="tablist"
+              role="tablist"
+              aria-label=${this.label}
+              aria-orientation=${this.orientation}
+              ?hidden=${select}
+            >
+              <slot name="nav" @slotchange=${this.onNavSlotChange}></slot>
+            </div>`
+      } <slot ?hidden=${this.nav} @slotchange=${this.onDefaultSlotChange}></slot>`;
   }
 }
 

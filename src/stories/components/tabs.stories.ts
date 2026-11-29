@@ -71,3 +71,31 @@ export const Closable: Story = {
       <prism-tab-panel name="a">Report</prism-tab-panel> <prism-tab-panel name="b">Budget</prism-tab-panel>
     </prism-tabs>`,
 };
+
+/**
+ * Nav mode: links with `aria-current="page"` inside a `<nav>`, no tablist and no panels. Activating a link emits
+ * `prism-navigate { href, index }` (cancelable); here the owner plays the SPA router: it cancels the native
+ * navigation and sets `value`.
+ */
+export const Nav: Story = {
+  render: () =>
+    html`<prism-tabs
+      nav
+      label="Account"
+      value="overview"
+      @prism-navigate=${(e: CustomEvent<{ href: string; index: number }>) => {
+        e.preventDefault();
+        const el = e.currentTarget as PrismTabs;
+        el.value = el.tabs[e.detail.index]?.name ?? '';
+      }}
+    >
+      <prism-tab name="overview" href="#overview">Overview</prism-tab>
+      <prism-tab name="activity" href="#activity">Activity</prism-tab>
+      <prism-tab name="settings" href="#settings">Settings</prism-tab>
+    </prism-tabs>`,
+  play: async ({ canvasElement }) => {
+    const el = canvasElement.querySelector<PrismTabs>('prism-tabs')!;
+    const link = el.querySelector('prism-tab[name="overview"]')!.shadowRoot!.querySelector('a')!;
+    await expect(link.getAttribute('aria-current')).toBe('page');
+  },
+};

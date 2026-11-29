@@ -11,6 +11,9 @@ import styles from './prism-tab.css?inline';
  * tabs. With `closable` it shows a "Close {label}" button (not a Tab stop; `Delete` does the same) that emits
  * `prism-remove { name }` from the tabs.
  *
+ * In nav mode (set by `prism-tabs[nav]`) the host has no role and renders a real link (`href`) with
+ * `aria-current="page"` when selected; `closable` is ignored.
+ *
  * @summary Tab.
  * @slot - Label.
  * @slot prefix - Leading icon.
@@ -27,6 +30,10 @@ export class PrismTab extends PrismElement {
   @property({ reflect: true }) name = '';
   @property({ type: Boolean, reflect: true }) disabled = false;
   @property({ type: Boolean, reflect: true }) closable = false;
+  /** Link target (nav mode only). */
+  @property() href = '';
+  /** Set by `prism-tabs` from its `nav`. */
+  @property({ type: Boolean, attribute: false }) nav = false;
   /** Set by `prism-tabs` from its `value`. */
   @property({ type: Boolean, reflect: true }) selected = false;
   @property({ attribute: false }) strings: Partial<PrismStrings> = {};
@@ -43,6 +50,13 @@ export class PrismTab extends PrismElement {
 
   protected override updated(changed: PropertyValues<this>): void {
     super.updated(changed);
+    if (this.nav) {
+      // The link inside carries the semantics; the host is a plain wrapper.
+      this.internals.role = null;
+      this.removeAttribute('aria-selected');
+      this.removeAttribute('aria-disabled');
+      return;
+    }
     this.internals.role = 'tab';
     // Host attributes (light DOM IDREFs and states readable from outside).
     this.setAttribute('aria-selected', String(this.selected));
@@ -56,6 +70,15 @@ export class PrismTab extends PrismElement {
   };
 
   override render() {
+    if (this.nav)
+      return html`<a
+        part="base"
+        class="base"
+        href=${this.disabled || !this.href ? nothing : this.href}
+        aria-current=${this.selected ? 'page' : nothing}
+        aria-disabled=${this.disabled ? 'true' : nothing}
+        ><slot name="prefix"></slot> <span class="label"><slot></slot></span> <slot name="suffix"></slot
+      ></a>`;
     return html`<div part="base" class="base">
       <slot name="prefix"></slot> <span class="label"><slot></slot></span> <slot name="suffix"></slot> ${
         this.closable
