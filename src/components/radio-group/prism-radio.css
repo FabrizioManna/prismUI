@@ -1,0 +1,108 @@
+@import '../../styles/theme.css';
+
+:host {
+  --_size: var(--prism-radio-size, 20px);
+  display: block;
+  border-radius: var(--prism-radius-md);
+  cursor: pointer;
+}
+:host([data-size='sm']) {
+  --_size: var(--prism-radio-size, 16px);
+}
+:host([data-size='lg']) {
+  --_size: var(--prism-radio-size, 24px);
+}
+:host([data-disabled]) {
+  cursor: not-allowed;
+}
+:host([data-disabled]) .base {
+  opacity: var(--prism-state-disabled-opacity);
+}
+.base {
+  display: flex;
+  align-items: center;
+  gap: var(--prism-space-2);
+  box-sizing: border-box;
+  min-block-size: var(--prism-target-min);
+  min-inline-size: var(--prism-target-min);
+  color: var(--prism-color-text-primary);
+  font-size: var(--prism-text-md);
+}
+.control {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border: var(--prism-control-border-width) solid var(--prism-radio-border-color, var(--prism-control-border));
+  border-radius: var(--prism-radius-full);
+  background: var(--prism-glass-surface-solid-1);
+}
+.dot {
+  inline-size: 50%;
+  block-size: 50%;
+  border-radius: var(--prism-radius-full);
+  background: transparent;
+}
+:host([checked]) .control {
+  border-color: var(--prism-color-primary);
+  background: var(--prism-color-primary);
+}
+:host([checked]) .dot {
+  background: var(--prism-radio-dot-color, var(--prism-color-primary-on));
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.description {
+  color: var(--prism-color-text-secondary);
+  font-size: var(--prism-text-sm);
+}
+[hidden] {
+  display: none !important;
+}
+:host(:focus) {
+  outline: none;
+}
+:host(:focus-visible) {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  outline-offset: var(--prism-focus-ring-offset);
+  box-shadow: 0 0 0 calc(var(--prism-focus-ring-offset) + var(--prism-focus-ring-width)) var(--prism-focus-ring-inner);
+}
+/* Card: the whole card is the target. */
+:host([data-appearance='card']) .base {
+  align-items: flex-start;
+  padding: var(--prism-space-3);
+  border: var(--prism-control-border-width) solid var(--prism-control-border);
+  border-radius: var(--prism-radius-md);
+  background: var(--prism-glass-surface-solid-1);
+}
+:host([checked][data-appearance='card']) .base {
+  border-color: var(--prism-color-primary);
+}
+/* Button (segmented control): still semantically radios. */
+:host([data-appearance='button']) .base {
+  justify-content: center;
+  padding: 0 var(--prism-space-3);
+  border: var(--prism-control-border-width) solid var(--prism-control-border);
+  background: var(--prism-glass-surface-solid-1);
+}
+:host([data-appearance='button']) .control {
+  display: none;
+}
+:host([checked][data-appearance='button']) .base {
+  border-color: var(--prism-color-primary);
+  background: var(--prism-color-primary);
+  color: var(--prism-color-primary-on);
+}
+:host([checked][data-appearance='button']) .description {
+  color: inherit;
+}
+@media (forced-colors: active) {
+  :host([checked]) .dot {
+    background: Highlight;
+  }
+}

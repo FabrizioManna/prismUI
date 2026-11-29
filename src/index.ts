@@ -20,3 +20,4 @@ export * from './components/tabs/define.js';
 export * from './components/pagination/define.js';
 export * from './components/alert/define.js';
 export * from './components/toast/define.js';
+export * from './components/radio-group/define.js';
