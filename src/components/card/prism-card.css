@@ -1,0 +1,154 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: block;
+  container-type: inline-size;
+  --_surface: var(--prism-glass-surface-solid-2);
+  --_shadow: var(--prism-shadow-2);
+  --_pad: var(--prism-space-4);
+}
+:host([elevation='0']) {
+  --_surface: var(--prism-glass-surface-solid-0);
+  --_shadow: none;
+}
+:host([elevation='1']) {
+  --_surface: var(--prism-glass-surface-solid-1);
+  --_shadow: var(--prism-shadow-1);
+}
+:host([elevation='3']) {
+  --_surface: var(--prism-glass-surface-solid-3);
+  --_shadow: var(--prism-shadow-3);
+}
+:host([elevation='4']) {
+  --_surface: var(--prism-glass-surface-solid-4);
+  --_shadow: var(--prism-shadow-4);
+}
+:host([padding='none']) {
+  --_pad: 0;
+}
+:host([padding='sm']) {
+  --_pad: var(--prism-space-3);
+}
+:host([padding='lg']) {
+  --_pad: var(--prism-space-6);
+}
+.base {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  block-size: 100%;
+  overflow: hidden;
+  border: var(--prism-control-border-width) solid var(--prism-card-border, var(--prism-control-border));
+  border-radius: var(--prism-card-radius, var(--prism-radius-xl));
+  background: var(--prism-card-surface, var(--_surface));
+  box-shadow: var(--prism-card-shadow, var(--_shadow));
+  backdrop-filter: var(--prism-card-blur, none);
+  color: var(--prism-color-text-primary);
+}
+:host([variant='outlined']) .base {
+  background: transparent;
+  box-shadow: none;
+}
+:host([variant='elevated']) .base {
+  box-shadow: var(--prism-card-shadow, var(--prism-shadow-3));
+}
+:host([selected]) .base {
+  border-color: var(--prism-color-primary);
+  box-shadow: 0 0 0 var(--prism-focus-ring-width) var(--prism-color-primary);
+}
+.media ::slotted(*) {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+}
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--prism-space-3);
+  padding: var(--prism-card-padding, var(--_pad));
+  min-inline-size: 0;
+}
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--prism-space-2);
+}
+.titles {
+  flex: 1;
+  min-inline-size: 0;
+}
+.heading {
+  margin: 0;
+  font-size: var(--prism-text-lg);
+  font-weight: var(--prism-weight-semibold);
+  overflow-wrap: anywhere;
+}
+.link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--prism-radius-sm);
+}
+.link:hover {
+  text-decoration: underline;
+}
+/* The single link covers the whole card. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.subtitle {
+  margin: var(--prism-space-1) 0 0;
+  color: var(--prism-color-text-secondary);
+  font-size: var(--prism-text-sm);
+}
+.header-actions,
+.footer,
+.selection {
+  position: relative;
+  z-index: 2;
+}
+.subtitle[hidden],
+.footer[hidden] {
+  display: none;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--prism-space-2);
+}
+/* The checkbox is named by the heading: its label is for screen readers only. */
+.selection::part(label) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+::slotted([slot='footer']),
+::slotted([slot='header-actions']) {
+  min-block-size: var(--prism-target-min);
+  min-inline-size: var(--prism-target-min);
+}
+/* Mobile first: actions use the touch size on small viewports. */
+@media (max-width: 639.98px) {
+  ::slotted([slot='footer']),
+  ::slotted([slot='header-actions']) {
+    min-block-size: var(--prism-target-min-touch);
+    min-inline-size: var(--prism-target-min-touch);
+  }
+}
+@container (min-width: 640px) {
+  :host([orientation='horizontal']) .base {
+    flex-direction: row;
+  }
+  :host([orientation='horizontal']) .media {
+    flex: 0 0 40%;
+  }
+}

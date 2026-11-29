@@ -15,3 +15,4 @@ export * from './components/modal/define.js';
 export * from './components/tooltip/define.js';
 export * from './components/menu/define.js';
 export * from './components/badge/define.js';
+export * from './components/card/define.js';
