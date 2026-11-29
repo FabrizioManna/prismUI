@@ -1,0 +1,44 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: block;
+}
+.form-control {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.label {
+  padding: 0;
+  margin-block-end: var(--prism-space-1);
+  font-size: var(--prism-text-sm);
+  font-weight: var(--prism-weight-medium);
+  color: var(--prism-color-text-primary);
+}
+.required {
+  color: var(--prism-color-danger);
+  margin-inline-start: var(--prism-space-1);
+}
+.items {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 640px) {
+  :host([orientation='horizontal']) .items {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: var(--prism-space-4);
+  }
+}
+.error {
+  font-size: var(--prism-text-sm);
+  color: var(--prism-color-danger);
+}
+.help {
+  font-size: var(--prism-text-sm);
+  color: var(--prism-color-text-secondary);
+}
+[hidden] {
+  display: none !important;
+}

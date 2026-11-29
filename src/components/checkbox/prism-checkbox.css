@@ -1,0 +1,91 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: block;
+  --_size: var(--prism-checkbox-size, 20px);
+}
+:host([size='sm']) {
+  --_size: var(--prism-checkbox-size, 16px);
+}
+:host([size='lg']) {
+  --_size: var(--prism-checkbox-size, 24px);
+}
+.base {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--prism-space-2);
+  min-block-size: var(--prism-target-min);
+  min-inline-size: var(--prism-target-min);
+  cursor: pointer;
+  color: var(--prism-color-text-primary);
+  font-size: var(--prism-text-md);
+}
+:host([disabled]) .base {
+  cursor: not-allowed;
+  opacity: var(--prism-state-disabled-opacity);
+}
+.control {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+}
+.input {
+  appearance: none;
+  margin: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: var(--prism-control-border-width) solid var(--prism-checkbox-border-color, var(--prism-control-border));
+  border-radius: var(--prism-checkbox-radius, var(--prism-radius-sm));
+  background: var(--prism-checkbox-bg, var(--prism-glass-surface-solid-1));
+  cursor: inherit;
+}
+.input:checked,
+.input:indeterminate {
+  background: var(--prism-checkbox-bg-checked, var(--prism-color-primary));
+  border-color: var(--prism-checkbox-bg-checked, var(--prism-color-primary));
+}
+.icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: calc(var(--_size) * 0.8);
+  block-size: calc(var(--_size) * 0.8);
+  color: var(--prism-checkbox-check-color, var(--prism-color-primary-on));
+  pointer-events: none;
+}
+.label {
+  position: relative;
+}
+/* Slotted text hit-tests as the host: an overlay makes the label part itself the pointer target. */
+.label::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.label:empty {
+  display: none;
+}
+.error {
+  font-size: var(--prism-text-sm);
+  color: var(--prism-color-danger);
+}
+.help {
+  font-size: var(--prism-text-sm);
+  color: var(--prism-color-text-secondary);
+}
+[hidden] {
+  display: none !important;
+}
+@media (forced-colors: active) {
+  .input:checked,
+  .input:indeterminate {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .icon {
+    color: HighlightText;
+  }
+}

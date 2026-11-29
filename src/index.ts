@@ -9,3 +9,4 @@ export * from './components/button/define.js';
 export * from './components/input/define.js';
 export * from './components/select/define.js';
 export * from './components/textarea/define.js';
+export * from './components/checkbox/define.js';
