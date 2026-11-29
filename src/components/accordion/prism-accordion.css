@@ -1,0 +1,35 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: block;
+}
+.base {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prism-accordion-gap, var(--prism-space-3));
+}
+/* Joined: one glass surface for the group, items are rows (one blur level per area). */
+.base[data-variant='joined'] {
+  gap: 0;
+  overflow: hidden;
+  border: var(--prism-control-border-width) solid var(--prism-control-border);
+  border-radius: var(--prism-accordion-item-radius, var(--prism-radius-xl));
+  background: var(--prism-accordion-item-surface, var(--prism-glass-surface-solid-1));
+  -webkit-backdrop-filter: var(
+    --prism-glass-nested,
+    blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate))
+  );
+  backdrop-filter: var(--prism-glass-nested, blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate)));
+}
+.base[data-variant='joined'] ::slotted(*) {
+  --prism-glass-nested: none;
+}
+.base[data-variant='flush'] {
+  gap: 0;
+}
+@media (forced-colors: active) {
+  .base[data-variant='joined'] {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+}

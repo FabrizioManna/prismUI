@@ -1,0 +1,131 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: block;
+  --_pad: var(--prism-accordion-trigger-padding, var(--prism-space-3) var(--prism-space-4));
+  --_duration: var(--prism-accordion-duration, var(--prism-duration-normal));
+}
+.base {
+  color: var(--prism-color-text-primary);
+}
+.base[data-size='sm'] {
+  --_pad: var(--prism-accordion-trigger-padding, var(--prism-space-2) var(--prism-space-3));
+}
+.base[data-size='lg'] {
+  --_pad: var(--prism-accordion-trigger-padding, var(--prism-space-4) var(--prism-space-5));
+}
+/* Separated (default, also standalone): each item is its own glass card. */
+.base[data-variant='separated'] {
+  overflow: hidden;
+  border: var(--prism-control-border-width) solid var(--prism-control-border);
+  border-radius: var(--prism-accordion-item-radius, var(--prism-radius-xl));
+  background: var(--prism-accordion-item-surface, var(--prism-glass-surface-solid-1));
+  -webkit-backdrop-filter: var(
+    --prism-glass-nested,
+    blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate))
+  );
+  backdrop-filter: var(--prism-glass-nested, blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate)));
+}
+.base[data-variant='separated'] > * {
+  --prism-glass-nested: none;
+}
+/* Joined and flush: rows separated by a divider. */
+:host(:not(:first-child)) .base[data-variant='joined'],
+:host(:not(:first-child)) .base[data-variant='flush'] {
+  border-block-start: var(--prism-control-border-width) solid var(--prism-control-border);
+}
+.base[data-variant='flush'] {
+  --_pad: var(--prism-accordion-trigger-padding, var(--prism-space-3) 0);
+}
+.header {
+  margin: 0;
+}
+/* Full-width trigger, whole row tappable, never below the target size. */
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--prism-space-3);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: max(var(--prism-target-min), var(--prism-control-height-md));
+  padding: var(--_pad);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--prism-text-sm);
+  font-weight: var(--prism-weight-semibold);
+  text-align: start;
+  cursor: pointer;
+}
+.base[data-size='lg'] .trigger {
+  font-size: var(--prism-text-md);
+}
+.trigger:hover {
+  background: var(--prism-color-primary-subtle);
+}
+.trigger[aria-disabled='true'] {
+  cursor: default;
+}
+.trigger[aria-disabled='true']:hover {
+  background: transparent;
+}
+:host([disabled]) .trigger {
+  color: var(--prism-color-text-muted);
+  cursor: not-allowed;
+}
+.trigger:focus {
+  outline: none;
+}
+.trigger:focus-visible {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  outline-offset: calc(-1 * var(--prism-focus-ring-width));
+  box-shadow: inset 0 0 0 calc(2 * var(--prism-focus-ring-width)) var(--prism-focus-ring-inner);
+}
+.label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.icon {
+  flex: none;
+  color: var(--prism-color-text-secondary);
+  transition: transform var(--_duration) var(--prism-ease-standard);
+}
+.base[data-open] .icon {
+  transform: rotate(180deg);
+}
+.panel {
+  interpolate-size: allow-keywords;
+  overflow: hidden;
+  transition:
+    block-size var(--_duration) var(--prism-ease-standard),
+    content-visibility var(--_duration) allow-discrete;
+}
+@starting-style {
+  .panel:not([hidden]) {
+    block-size: 0;
+  }
+}
+.content {
+  padding: 0 var(--prism-space-4) var(--prism-space-4);
+  color: var(--prism-color-text-secondary);
+  font-size: var(--prism-text-sm);
+}
+.base[data-variant='flush'] .content {
+  padding-inline: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .icon {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .base[data-variant='separated'] {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .trigger[aria-expanded='true'] .icon {
+    color: CanvasText;
+  }
+}

@@ -25,3 +25,4 @@ export * from './components/switch/define.js';
 export * from './components/datatable/define.js';
 export * from './components/navbar/define.js';
 export * from './components/sidebar/define.js';
+export * from './components/accordion/define.js';
