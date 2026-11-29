@@ -81,11 +81,21 @@
 }
 .spinner {
   box-sizing: border-box;
-  inline-size: 70%;
-  block-size: 70%;
-  border: 2px solid var(--prism-color-primary);
+  inline-size: 100%;
+  block-size: 100%;
+  /* The spinner takes the thumb's place and colour (BUG-SWITCH-01): >= 3:1 on the track. */
+  border: 2px solid var(--prism-color-text-secondary);
   border-inline-end-color: transparent;
   border-radius: var(--prism-radius-full);
+}
+/* With loading the spinner replaces the thumb: no fill under it (BUG-SWITCH-01). */
+:host([loading]) .thumb,
+:host([loading][checked]) .thumb {
+  background: transparent;
+}
+:host([checked]) .spinner {
+  border-color: var(--prism-switch-thumb-bg, var(--prism-color-primary-on));
+  border-inline-end-color: transparent;
 }
 @media (prefers-reduced-motion: no-preference) {
   .spinner {
@@ -134,5 +144,12 @@
   }
   :host([checked]) .thumb {
     background: Highlight;
+  }
+  :host([loading]) .thumb {
+    background: transparent;
+  }
+  .spinner {
+    border-color: ButtonText;
+    border-inline-end-color: transparent;
   }
 }
