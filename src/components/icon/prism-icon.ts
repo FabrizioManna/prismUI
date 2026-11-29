@@ -13,6 +13,7 @@ import {
   Eye,
   EyeOff,
   Info,
+  Menu,
   Minus,
   TriangleAlert,
   X,
@@ -103,6 +104,7 @@ PrismIcon.register({
   'prism:info': Info,
   'prism:eye': Eye,
   'prism:eye-off': EyeOff,
+  'prism:menu': Menu,
   'prism:minus': Minus,
   'prism:x': X,
 });

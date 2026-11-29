@@ -1,0 +1,150 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+.base {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: max(var(--prism-target-min), var(--prism-control-height-md));
+  padding: 0 var(--prism-space-3);
+  border-radius: var(--prism-radius-md);
+  color: var(--prism-color-text-secondary);
+  font-size: var(--prism-text-sm);
+  font-weight: var(--prism-weight-medium);
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--prism-duration-fast) var(--prism-ease-standard),
+    color var(--prism-duration-fast) var(--prism-ease-standard);
+}
+.label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.icon,
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+::slotted([slot='icon']) {
+  margin-inline-end: var(--prism-space-2);
+  font-size: 1.25em;
+}
+::slotted([slot='badge']) {
+  margin-inline-start: var(--prism-space-2);
+}
+.base:hover {
+  background: var(--prism-color-primary-subtle);
+  color: var(--prism-color-text-primary);
+}
+/* Current page: weight + indicator bar, never colour alone (AC-*-08). */
+.base[aria-current='page'] {
+  color: var(--prism-nav-item-current-color, var(--prism-color-text-primary));
+  font-weight: var(--prism-weight-semibold);
+}
+.base[aria-current='page']::after {
+  position: absolute;
+  inset-block: var(--prism-space-2);
+  inset-inline-start: 0;
+  inline-size: 3px;
+  border-radius: var(--prism-radius-full);
+  background: var(--prism-nav-item-current-indicator, var(--prism-color-primary));
+  content: '';
+}
+.base[data-layout='bar'][aria-current='page']::after {
+  inset-block: auto 0;
+  inset-inline: var(--prism-space-3);
+  inline-size: auto;
+  block-size: 2px;
+}
+.base[aria-disabled='true'] {
+  color: var(--prism-color-text-muted);
+  cursor: not-allowed;
+}
+.base[aria-disabled='true']:hover {
+  background: transparent;
+}
+.base:focus {
+  outline: none;
+}
+.base:focus-visible {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  outline-offset: calc(-1 * var(--prism-focus-ring-width));
+  box-shadow: inset 0 0 0 calc(2 * var(--prism-focus-ring-width)) var(--prism-focus-ring-inner);
+}
+/* Drawers, sidebar, bottom bar: touch-size rows whatever the pointer (AC-NAVBAR-07, AC-SIDEBAR-07). */
+.base[data-layout='panel'],
+.base[data-layout='rail'],
+.base[data-layout='bottom'] {
+  min-block-size: var(--prism-nav-item-height, var(--prism-target-min-touch));
+}
+/* Collapsed sidebar: icon only, centred; the label is .sr-only and shown as a tooltip. */
+.base[data-layout='rail'] {
+  justify-content: center;
+  padding: 0;
+}
+.base[data-layout='rail'] ::slotted([slot='icon']) {
+  margin: 0;
+}
+.base[data-layout='rail'] .badge {
+  position: absolute;
+  inset-block-start: var(--prism-space-1);
+  inset-inline-end: var(--prism-space-1);
+}
+.base[data-layout='rail'] ::slotted([slot='badge']) {
+  margin: 0;
+}
+/* Sidebar bottom bar: icon above a short label, full 44×44 target. */
+.base[data-layout='bottom'] {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--prism-space-1);
+  min-inline-size: var(--prism-target-min);
+  padding: var(--prism-space-1);
+  font-size: var(--prism-text-xs);
+}
+.base[data-layout='bottom'] .label {
+  flex: none;
+  max-inline-size: 100%;
+}
+.base[data-layout='bottom'] ::slotted([slot='icon']) {
+  margin: 0;
+}
+.base[data-layout='bottom'] .badge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+.base[data-layout='bottom'][aria-current='page']::after {
+  inset-block: 0 auto;
+  inset-inline: 25%;
+  inline-size: auto;
+  block-size: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .base {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .base[aria-current='page'] {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+  .base[aria-current='page']::after {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .base[aria-disabled='true'] {
+    color: GrayText;
+  }
+}

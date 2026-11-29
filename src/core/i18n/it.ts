@@ -59,4 +59,10 @@ export const it: PrismStrings = {
   selection: 'Selezione',
   filters: 'Filtri',
   rowDetails: 'Dettagli di {label}',
+  menu: 'Menu',
+  mainNavigation: 'Principale',
+  skipToContent: 'Vai al contenuto principale',
+  navigation: 'Navigazione',
+  collapseSidebar: 'Comprimi barra laterale',
+  expandSidebar: 'Espandi barra laterale',
 };

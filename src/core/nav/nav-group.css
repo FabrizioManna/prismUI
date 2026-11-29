@@ -1,0 +1,125 @@
+@import '../../styles/theme.css';
+
+:host {
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+}
+.trigger {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--prism-nav-item-height, var(--prism-target-min-touch));
+  padding: 0 var(--prism-space-3);
+  border: 0;
+  border-radius: var(--prism-radius-md);
+  background: transparent;
+  color: var(--prism-color-text-secondary);
+  font: inherit;
+  font-size: var(--prism-text-sm);
+  font-weight: var(--prism-weight-medium);
+  text-align: start;
+  cursor: pointer;
+}
+.trigger[data-layout='bar'] {
+  inline-size: auto;
+  min-block-size: max(var(--prism-target-min), var(--prism-control-height-md));
+}
+.trigger:hover {
+  background: var(--prism-color-primary-subtle);
+  color: var(--prism-color-text-primary);
+}
+.trigger[aria-expanded='true'] {
+  color: var(--prism-color-text-primary);
+}
+.trigger:disabled {
+  color: var(--prism-color-text-muted);
+  cursor: not-allowed;
+}
+.trigger:focus {
+  outline: none;
+}
+.trigger:focus-visible {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  outline-offset: calc(-1 * var(--prism-focus-ring-width));
+  box-shadow: inset 0 0 0 calc(2 * var(--prism-focus-ring-width)) var(--prism-focus-ring-inner);
+}
+.label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+::slotted([slot='icon']) {
+  margin-inline-end: var(--prism-space-2);
+  font-size: 1.25em;
+}
+.chevron {
+  flex: none;
+  margin-inline-start: var(--prism-space-1);
+  transition: transform var(--prism-duration-fast) var(--prism-ease-standard);
+}
+.trigger[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+.trigger[data-layout='rail'] {
+  justify-content: center;
+  padding: 0;
+}
+.trigger[data-layout='rail'] ::slotted([slot='icon']) {
+  margin: 0;
+}
+.trigger[data-layout='rail'] .chevron {
+  display: none;
+}
+/* Inline disclosure (drawers, expanded sidebar). */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prism-space-1);
+  padding-block: var(--prism-space-1);
+  padding-inline-start: var(--prism-space-4);
+}
+/* Flyout (navbar bar, collapsed sidebar): one blur level per area, so opaque-enough surface instead. */
+.panel.flyout {
+  position: absolute;
+  z-index: var(--prism-z-dropdown);
+  box-sizing: border-box;
+  min-inline-size: 12rem;
+  max-inline-size: min(20rem, calc(100vw - 2 * var(--prism-space-4)));
+  padding: var(--prism-space-2);
+  border: var(--prism-control-border-width) solid var(--prism-control-border);
+  border-radius: var(--prism-radius-lg);
+  background: var(--prism-nav-flyout-surface, var(--prism-glass-surface-solid-4));
+  box-shadow: var(--prism-shadow-3);
+  -webkit-backdrop-filter: var(
+    --prism-glass-nested,
+    blur(var(--prism-glass-blur-lg)) saturate(var(--prism-glass-saturate))
+  );
+  backdrop-filter: var(--prism-glass-nested, blur(var(--prism-glass-blur-lg)) saturate(var(--prism-glass-saturate)));
+}
+.panel.flyout[data-layout='bar'] {
+  inset-block-start: calc(100% + var(--prism-space-1));
+  inset-inline-start: 0;
+}
+.panel.flyout[data-layout='rail'] {
+  inset-block-start: 0;
+  inset-inline-start: calc(100% + var(--prism-space-2));
+}
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .panel.flyout {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+}

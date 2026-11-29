@@ -57,6 +57,12 @@ export const en = {
   selection: 'Selection',
   filters: 'Filters',
   rowDetails: 'Details for {label}',
+  menu: 'Menu',
+  mainNavigation: 'Main',
+  skipToContent: 'Skip to main content',
+  navigation: 'Navigation',
+  collapseSidebar: 'Collapse sidebar',
+  expandSidebar: 'Expand sidebar',
 };
 
 export type PrismStrings = typeof en;

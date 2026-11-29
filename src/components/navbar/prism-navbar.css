@@ -1,0 +1,157 @@
+@import '../../styles/theme.css';
+
+:host {
+  position: relative;
+  display: block;
+  --_h: var(--prism-navbar-height);
+  --_surface: var(--prism-navbar-surface, var(--prism-glass-surface-solid-2));
+}
+:host([size='lg']) {
+  --_h: max(var(--prism-navbar-height), calc(16 * var(--prism-space-unit)));
+}
+:host([variant='solid']) {
+  --_surface: var(--prism-navbar-surface, var(--prism-glass-surface-solid-4));
+}
+:host([position='sticky']) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--prism-navbar-z, var(--prism-z-navbar));
+}
+:host([position='fixed']) {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--prism-navbar-z, var(--prism-z-navbar));
+}
+.base {
+  position: relative;
+  box-sizing: border-box;
+  border-block-end: var(--prism-control-border-width) solid var(--prism-glass-border, var(--prism-control-border));
+  background: var(--_surface);
+  color: var(--prism-color-text-primary);
+}
+.base.glass {
+  -webkit-backdrop-filter: var(
+    --prism-navbar-blur,
+    var(--prism-glass-nested, blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate)))
+  );
+  backdrop-filter: var(
+    --prism-navbar-blur,
+    var(--prism-glass-nested, blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate)))
+  );
+}
+/* Sticky/fixed bars stay below the notch. */
+:host([position='sticky']) .base,
+:host([position='fixed']) .base {
+  padding-block-start: env(safe-area-inset-top, 0px);
+}
+/* One blur level per area: what the navbar contains does not blur again. */
+.bar > *,
+.dropdown > * {
+  --prism-glass-nested: none;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--prism-space-2);
+  box-sizing: border-box;
+  min-block-size: var(--_h);
+  padding-inline: max(var(--prism-navbar-padding-inline, var(--prism-space-4)), env(safe-area-inset-left, 0px))
+    max(var(--prism-navbar-padding-inline, var(--prism-space-4)), env(safe-area-inset-right, 0px));
+}
+.brand {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-inline-size: 0;
+}
+.links {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--prism-space-1);
+  min-inline-size: 0;
+}
+.links ::slotted(*) {
+  flex: none;
+}
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--prism-space-2);
+  margin-inline-start: auto;
+}
+.menu-toggle {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--prism-target-min-touch);
+  block-size: var(--prism-target-min-touch);
+  margin-inline-start: calc(-1 * var(--prism-space-2));
+  padding: 0;
+  border: 0;
+  border-radius: var(--prism-radius-md);
+  background: transparent;
+  color: var(--prism-color-text-primary);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.menu-toggle:hover {
+  background: var(--prism-color-primary-subtle);
+}
+.skip {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--prism-space-2);
+  inset-inline-start: var(--prism-space-2);
+  padding: var(--prism-space-2) var(--prism-space-3);
+  border-radius: var(--prism-radius-md);
+  background: var(--prism-glass-surface-solid-4);
+  box-shadow: var(--prism-shadow-2);
+  color: var(--prism-color-link);
+  font-weight: var(--prism-weight-medium);
+  transform: translateY(calc(-100% - 2 * var(--prism-space-2)));
+}
+.skip:focus {
+  transform: none;
+}
+.panel-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prism-space-1);
+}
+.drawer {
+  --prism-modal-drawer-size: min(85vw, 20rem);
+}
+.dropdown {
+  position: absolute;
+  z-index: var(--prism-z-dropdown);
+  inset-block-start: 100%;
+  inset-inline: 0;
+  box-sizing: border-box;
+  max-block-size: calc(100dvh - var(--_h));
+  overflow: auto;
+  padding: var(--prism-space-2) max(var(--prism-space-2), env(safe-area-inset-right, 0px))
+    max(var(--prism-space-2), env(safe-area-inset-bottom, 0px))
+    max(var(--prism-space-2), env(safe-area-inset-left, 0px));
+  border-block-end: var(--prism-control-border-width) solid var(--prism-control-border);
+  background: var(--prism-glass-surface-solid-4);
+  box-shadow: var(--prism-shadow-3);
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skip {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .base,
+  .dropdown {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+  .menu-toggle {
+    border: 1px solid ButtonText;
+  }
+}
