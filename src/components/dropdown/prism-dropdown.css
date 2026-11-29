@@ -1,0 +1,78 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: inline-block;
+}
+::slotted([slot='trigger']) {
+  min-block-size: var(--prism-target-min);
+  min-inline-size: var(--prism-target-min);
+}
+::slotted([slot='trigger']:focus-visible) {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  outline-offset: var(--prism-focus-ring-offset);
+}
+.panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  min-inline-size: var(--prism-dropdown-min-width, 12rem);
+  max-inline-size: calc(100vw - 2 * var(--prism-space-2));
+  max-block-size: var(--prism-dropdown-max-height, min(28rem, 70vh));
+  overflow: auto;
+  padding: var(--prism-space-3);
+  border: var(--prism-control-border-width) solid var(--prism-control-border);
+  border-radius: var(--prism-dropdown-radius, var(--prism-radius-lg));
+  background: var(--prism-dropdown-surface, var(--prism-glass-surface-solid-3));
+  box-shadow: var(--prism-dropdown-shadow, var(--prism-shadow-3));
+  color: var(--prism-color-text-primary);
+}
+.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  max-block-size: 85dvh;
+  overflow: auto;
+  padding: var(--prism-space-3);
+  border: 0;
+  border-radius: var(--prism-radius-lg) var(--prism-radius-lg) 0 0;
+  background: var(--prism-dropdown-surface, var(--prism-glass-surface-solid-3));
+  color: var(--prism-color-text-primary);
+}
+.sheet::backdrop {
+  background: var(--prism-scrim);
+}
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--prism-space-2);
+}
+.handle {
+  position: absolute;
+  inset-block-start: var(--prism-space-1);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: 2.5rem;
+  block-size: 4px;
+  border-radius: var(--prism-radius-full);
+  background: var(--prism-control-border);
+}
+.sheet-title {
+  font-weight: var(--prism-weight-medium);
+}
+.sheet-close {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--prism-target-min-touch);
+  min-block-size: var(--prism-target-min-touch);
+  padding: 0;
+  border: 0;
+  border-radius: var(--prism-radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
