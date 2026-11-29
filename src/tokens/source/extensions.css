@@ -4,6 +4,8 @@
  * ------------------------------------------------------------------------------------------- */
 
 :root {
+  /* Text/icon on a neutral solid fill (badge neutral solid: fill = --prism-color-text-secondary). */
+  --prism-color-neutral-on: #ffffff;
   /* Hover states for intents other than primary (button danger, alert actions). */
   --prism-color-success-hover: color-mix(in oklab, var(--prism-color-success), black 12%);
   --prism-color-warning-hover: color-mix(in oklab, var(--prism-color-warning), black 12%);
@@ -11,6 +13,15 @@
   --prism-color-info-hover: color-mix(in oklab, var(--prism-color-info), black 12%);
 }
 .dark, [data-theme="dark"] {
+  /* Dark-theme AA fixes (QA BUG-BADGE-01/02, BUG-MENU-01, BUG-BUTTON-01; Manager 29/11). They override the
+     Graphic Designer block; light values unchanged. TODO(tokens): move into visual-tokens.md.
+     - danger is also a text colour (menu item, errors) and the dot colour: red-400 on the dark glass,
+       with a dark on-colour for solid fills (danger button, solid badge);
+     - primary hover: blue-700 keeps white labels >= 4.5:1. */
+  --prism-color-danger: #f87171;
+  --prism-color-danger-on: #450a0a;
+  --prism-color-primary-hover: #1d4ed8;
+  --prism-color-neutral-on: #0f172a;
   --prism-color-success-hover: color-mix(in oklab, var(--prism-color-success), white 12%);
   --prism-color-warning-hover: color-mix(in oklab, var(--prism-color-warning), white 12%);
   --prism-color-danger-hover: color-mix(in oklab, var(--prism-color-danger), white 12%);

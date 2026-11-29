@@ -28,7 +28,7 @@ const meta: Meta = {
       orientation=${a['orientation']}
       style="max-inline-size: 28rem"
     >
-      <span slot="heading">Apartment in Trastevere</span> <span slot="subtitle">Rome · 2 bedrooms</span>
+      <span slot="heading">Apartment in Trastevere</span> <span slot="subheading">Rome · 2 bedrooms</span>
       <p>Third floor, bright, close to the tram.</p>
       <prism-button slot="footer" variant="secondary">Save</prism-button>
     </prism-card>`,

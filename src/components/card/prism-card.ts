@@ -18,8 +18,8 @@ import styles from './prism-card.css?inline';
  *
  * @summary Glass card.
  * @slot media - Image or illustration.
- * @slot heading - Title (alias: `header`).
- * @slot subtitle - Secondary line under the title.
+ * @slot heading - Title.
+ * @slot subheading - Secondary line under the title.
  * @slot header-actions - Actions next to the title.
  * @slot - Body.
  * @slot footer - Actions.
@@ -62,10 +62,10 @@ export class PrismCard extends PrismElement {
   @property({ type: Boolean, reflect: true }) loading = false;
 
   @state() private headingText = '';
-  private readonly slots = new HasSlotController(this, ['subtitle', 'footer']);
+  private readonly slots = new HasSlotController(this, ['subheading', 'footer']);
 
   private syncHeadingText = () => {
-    const slotted = Array.from(this.querySelectorAll(':scope > [slot="heading"], :scope > [slot="header"]'))
+    const slotted = Array.from(this.querySelectorAll(':scope > [slot="heading"]'))
       .map((n) => n.textContent ?? '')
       .join(' ');
     this.headingText = (this.heading || slotted).replace(/\s+/g, ' ').trim();
@@ -87,8 +87,7 @@ export class PrismCard extends PrismElement {
 
   override render() {
     const level = Math.min(6, Math.max(1, Math.round(this.headingLevel) || 3));
-    const title = html`<slot name="heading" @slotchange=${this.syncHeadingText}></slot
-      ><slot name="header" @slotchange=${this.syncHeadingText}></slot>${this.heading}`;
+    const title = html`<slot name="heading" @slotchange=${this.syncHeadingText}></slot>${this.heading}`;
     return html`<div
       part="base"
       class="base prism-glass"
@@ -123,8 +122,8 @@ export class PrismCard extends PrismElement {
                   : title
               }
             </div>
-            <p part="subtitle" class="subtitle" ?hidden=${!this.subtitle && !this.slots.test('subtitle')}>
-              <slot name="subtitle">${this.subtitle}</slot>
+            <p part="subtitle" class="subtitle" ?hidden=${!this.subtitle && !this.slots.test('subheading')}>
+              <slot name="subheading">${this.subtitle}</slot>
             </p>
           </div>
           <div class="header-actions"><slot name="header-actions"></slot></div>

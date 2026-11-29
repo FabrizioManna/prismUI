@@ -31,6 +31,7 @@ export type PrismToken =
   | '--prism-color-neutral-800'
   | '--prism-color-neutral-900'
   | '--prism-color-neutral-950'
+  | '--prism-color-neutral-on'
   | '--prism-color-on-primary-subtle'
   | '--prism-color-primary'
   | '--prism-color-primary-hover'

@@ -259,6 +259,12 @@ def _load_from_css(path: Path = TOKENS_CSS) -> None:
     for intent in ("success", "warning", "danger", "info"):
         g[intent.upper()] = L(f"--prism-color-{intent}")
         g[intent.upper() + "_ON"] = L(f"--prism-color-{intent}-on")
+    # Per-theme solid intents (dark redefines danger / danger-on, BUG-BADGE-02, BUG-MENU-01).
+    g["INTENT"] = {
+        t: {i: (f(f"--prism-color-{i}"), f(f"--prism-color-{i}-on")) for i in ("success", "warning", "danger", "info", "primary")}
+        for t, f in both.items()
+    }
+    g["NEUTRAL_SOLID"] = {t: (f("--prism-color-text-secondary"), f("--prism-color-neutral-on")) for t, f in both.items()}
     g["SUBTLE"] = {
         t: {
             **{i: (f(f"--prism-color-{i}-subtle"), f(f"--prism-color-{i}-on-subtle")) for i in ("success", "warning", "danger", "info")},
@@ -399,6 +405,41 @@ def audit() -> list[Row]:
                     )
                 )
 
+        # --- Danger as a text colour on text-bearing surfaces (menu item danger, errors; BUG-MENU-01) ---
+        danger = intents_text = INTENT[theme]["danger"][0]  # noqa: F841
+        for surf_name, alpha in surfaces.items():
+            r, lab, surf, named = worst_text_on_surface(hex_to_rgb(danger), tint, alpha, theme)
+            rows.append(
+                Row(
+                    category="text",
+                    theme=theme,
+                    pair=f"danger (text) on {surf_name} (α={alpha:.2f})",
+                    fg=danger,
+                    surface=f"{rgb_to_hex(surf)} (α={alpha:.2f} su {lab})",
+                    worst_backdrop=lab,
+                    ratio=r,
+                    threshold=4.5,
+                    pass_=r >= 4.5,
+                    extra=named,
+                )
+            )
+        # --- Danger dot (non-text, WCAG 1.4.11) on the page backgrounds (BUG-BADGE-02) ---
+        for lab, bg in page_bgs(theme):
+            r = contrast(hex_to_rgb(intents_text), bg)
+            rows.append(
+                Row(
+                    category="dot",
+                    theme=theme,
+                    pair="danger dot on page background",
+                    fg=intents_text,
+                    surface=lab,
+                    worst_backdrop=lab,
+                    ratio=r,
+                    threshold=3.0,
+                    pass_=r >= 3.0,
+                )
+            )
+
         # --- Text on opaque fallback surfaces (α = 1, independent of backdrop) ---
         opaque = OPAQUE[theme]
         for role in ("primary", "secondary", "muted", "link"):
@@ -418,12 +459,12 @@ def audit() -> list[Row]:
             )
 
         # --- Solid semantic fills (backdrop-independent) ---
+        intents = INTENT[theme]
         for name, fill, on in (
-            ("success", SUCCESS, SUCCESS_ON),
-            ("warning", WARNING, WARNING_ON),
-            ("danger", DANGER, DANGER_ON),
-            ("info", INFO, INFO_ON),
-            ("primary", PRIMARY, PRIMARY_ON),
+            *((i, *intents[i]) for i in ("success", "warning", "danger", "info", "primary")),
+            # hover of the primary button (BUG-BUTTON-01) and the neutral solid badge (BUG-BADGE-01)
+            ("primary-hover", PRIMARY_HOVER[theme], intents["primary"][1]),
+            ("neutral-solid", *NEUTRAL_SOLID[theme]),
         ):
             r = contrast(hex_to_rgb(on), hex_to_rgb(fill))
             rows.append(
@@ -665,6 +706,18 @@ def markdown(rows: list[Row]) -> str:
     lines.append("|---|---|---|---|---:|---|")
     for r in rows:
         if r.category not in ("semantic", "subtle"):
+            continue
+        n = "pass" if r.pass_ else "**FAIL**"
+        lines.append(f"| {r.theme} | `{r.pair}` | `{r.fg}` | `{r.surface}` | {r.ratio:.2f}:1 | {n} |")
+    lines.append("")
+
+    # Dots (non-text)
+    lines.append("## Punti di stato (`dot`, non testo, WCAG 1.4.11) — soglia 3:1")
+    lines.append("")
+    lines.append("| Tema | Coppia | Colore | Fondo pagina | Rapporto | 3:1 |")
+    lines.append("|---|---|---|---|---:|---|")
+    for r in rows:
+        if r.category != "dot":
             continue
         n = "pass" if r.pass_ else "**FAIL**"
         lines.append(f"| {r.theme} | `{r.pair}` | `{r.fg}` | `{r.surface}` | {r.ratio:.2f}:1 | {n} |")

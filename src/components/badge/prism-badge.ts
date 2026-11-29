@@ -34,8 +34,8 @@ export class PrismBadge extends PrismElement {
   static override styles = [PrismElement.styles, unsafeCSS(styles)];
 
   @property({ reflect: true }) variant: 'neutral' | 'primary' | 'info' | 'success' | 'warning' | 'danger' = 'neutral';
-  /** `soft` (alias `subtle`) uses the `*-subtle` tokens, `solid` the full colour, `outline` a border. */
-  @property({ reflect: true }) appearance: 'soft' | 'subtle' | 'solid' | 'outline' = 'soft';
+  /** `soft` uses the `*-subtle` tokens, `solid` the full colour, `outline` a border. */
+  @property({ reflect: true }) appearance: 'soft' | 'solid' | 'outline' = 'soft';
   @property({ reflect: true }) size: 'sm' | 'md' = 'md';
   @property({ type: Boolean, reflect: true }) pill = false;
   @property({ type: Boolean, reflect: true }) dot = false;

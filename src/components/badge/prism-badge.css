@@ -6,7 +6,7 @@
   --_bg: var(--prism-glass-surface-solid-2);
   --_fg: var(--prism-color-text-primary);
   --_solid: var(--prism-color-text-secondary);
-  --_solid-on: var(--prism-color-text-inverse);
+  --_solid-on: var(--prism-color-neutral-on);
   --_glow: none;
 }
 :host([variant='primary']) {

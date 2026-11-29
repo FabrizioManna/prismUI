@@ -1,7 +1,7 @@
 /**
  * QA contrast — prism-card, AC-CARD-06 [auto part] (ux-spec v0.5 §6.1): card text >= 4.5:1 on the text-bearing surface in
  * the worst case, for variant elevated|outlined|flat, interactive and selected, light and dark.
- * Subheading uses slot="subtitle" as implemented in prism-card.ts (ux-spec §6.1 says `subheading`: see BUG-CARD-01).
+ * Subheading uses slot="subheading" (ux-spec §6.1; decision 29/11, no alias; see BUG-CARD-01).
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { html } from 'lit';
@@ -27,7 +27,7 @@ for (const theme of THEMES)
           fixture(html`<prism-card variant=${variant} ?interactive=${state === 'interactive'} href=${state === 'interactive' ? '#x' : ''}
             ?selectable=${state === 'selected'} ?selected=${state === 'selected'}>
             <span slot="heading" data-qa="h">Appartamento a Trastevere</span>
-            <span slot="subtitle" data-qa="sub">Roma · 2 camere</span>
+            <span slot="subheading" data-qa="sub">Roma · 2 camere</span>
             <p data-qa="body">Terzo piano con ascensore, disponibile da gennaio.</p>
           </prism-card>`);
         it(`AC-CARD-06 [${theme}] ${variant}/${state}: heading, subheading and body >= 4.5:1`, async () => {
