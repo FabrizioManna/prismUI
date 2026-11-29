@@ -2,7 +2,6 @@
  * QA contrast — prism-toast (architecture §6.13: variant info|success|warning|danger; parts base, icon, heading, message,
  * action, close-button), light and dark: heading, message and action label >= 4.5:1 on the toast surface (glass solid-3),
  * icon and accent >= 3:1 (non-text), worst case on the page backdrops.
- * STATUS: not executable until src/components/toast/define.ts exists.
  */
 import { describe, it, expect, afterEach } from 'vitest';
 import { html } from 'lit';
