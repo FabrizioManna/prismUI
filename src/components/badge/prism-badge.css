@@ -1,0 +1,128 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  --_bg: var(--prism-glass-surface-solid-2);
+  --_fg: var(--prism-color-text-primary);
+  --_solid: var(--prism-color-text-secondary);
+  --_solid-on: var(--prism-color-text-inverse);
+  --_glow: none;
+}
+:host([variant='primary']) {
+  --_bg: var(--prism-color-primary-subtle);
+  --_fg: var(--prism-color-on-primary-subtle);
+  --_solid: var(--prism-color-primary);
+  --_solid-on: var(--prism-color-primary-on);
+  --_glow: var(--prism-shadow-glow-primary);
+}
+:host([variant='info']) {
+  --_bg: var(--prism-color-info-subtle);
+  --_fg: var(--prism-color-info-on-subtle);
+  --_solid: var(--prism-color-info);
+  --_solid-on: var(--prism-color-info-on);
+  --_glow: var(--prism-shadow-glow-info);
+}
+:host([variant='success']) {
+  --_bg: var(--prism-color-success-subtle);
+  --_fg: var(--prism-color-success-on-subtle);
+  --_solid: var(--prism-color-success);
+  --_solid-on: var(--prism-color-success-on);
+  --_glow: var(--prism-shadow-glow-success);
+}
+:host([variant='warning']) {
+  --_bg: var(--prism-color-warning-subtle);
+  --_fg: var(--prism-color-warning-on-subtle);
+  --_solid: var(--prism-color-warning);
+  --_solid-on: var(--prism-color-warning-on);
+  --_glow: var(--prism-shadow-glow-warning);
+}
+:host([variant='danger']) {
+  --_bg: var(--prism-color-danger-subtle);
+  --_fg: var(--prism-color-danger-on-subtle);
+  --_solid: var(--prism-color-danger);
+  --_solid-on: var(--prism-color-danger-on);
+  --_glow: var(--prism-shadow-glow-danger);
+}
+.base {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--prism-space-1);
+  box-sizing: border-box;
+  min-block-size: 1.5rem;
+  padding: 0 var(--prism-space-2);
+  border: var(--prism-control-border-width) solid var(--prism-badge-border-color, transparent);
+  border-radius: var(--prism-badge-radius, var(--prism-radius-sm));
+  background: var(--prism-badge-bg, var(--_bg));
+  color: var(--prism-badge-color, var(--_fg));
+  font-size: var(--prism-text-xs);
+  font-weight: var(--prism-weight-medium);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+:host([size='sm']) .base {
+  min-block-size: 1.25rem;
+  padding: 0 var(--prism-space-1);
+}
+:host([pill]) .base {
+  border-radius: var(--prism-badge-radius, var(--prism-radius-full));
+}
+:host([appearance='solid']) .base {
+  background: var(--prism-badge-bg, var(--_solid));
+  color: var(--prism-badge-color, var(--_solid-on));
+  box-shadow: var(--prism-badge-glow, var(--_glow));
+}
+:host([appearance='outline']) .base {
+  background: transparent;
+  border-color: var(--prism-badge-border-color, currentColor);
+  color: var(--prism-badge-color, var(--prism-color-text-primary));
+}
+/* Room for the remove button hit area around the badge (0 with a fine pointer), so it is never clipped
+   and does not overlap the neighbours. */
+:host([removable]) {
+  margin-block: max(0px, calc((var(--prism-target-min) - 1.5rem) / 2));
+}
+.prefix {
+  display: contents;
+}
+.dot {
+  inline-size: 0.625rem;
+  min-block-size: 0;
+  block-size: 0.625rem;
+  padding: 0;
+  border-radius: var(--prism-radius-full);
+  background: var(--prism-badge-bg, var(--_solid));
+}
+.remove {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-inline-end: calc(-1 * var(--prism-space-1));
+  padding: 0;
+  border: 0;
+  border-radius: var(--prism-radius-full);
+  background: transparent;
+  color: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+/* Hit area >= --prism-target-min without enlarging the badge. */
+.remove::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: var(--prism-target-min);
+  block-size: var(--prism-target-min);
+  translate: -50% -50%;
+}
+:host(:dir(rtl)) .remove::before {
+  translate: 50% -50%;
+}
+.remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
