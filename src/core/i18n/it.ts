@@ -69,4 +69,7 @@ export const it: PrismStrings = {
   navigation: 'Navigazione',
   collapseSidebar: 'Comprimi barra laterale',
   expandSidebar: 'Espandi barra laterale',
+  breadcrumb: 'Percorso',
+  showPath: 'Mostra percorso completo',
+  backTo: 'Torna a {label}',
 };

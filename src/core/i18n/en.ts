@@ -67,6 +67,9 @@ export const en = {
   navigation: 'Navigation',
   collapseSidebar: 'Collapse sidebar',
   expandSidebar: 'Expand sidebar',
+  breadcrumb: 'Breadcrumb',
+  showPath: 'Show full path',
+  backTo: 'Back to {label}',
 };
 
 export type PrismStrings = typeof en;
