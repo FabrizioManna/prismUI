@@ -16,6 +16,37 @@ const FOCUSABLE =
 const BELOW_SM = '(max-width: 639.98px)';
 const SWIPE_CLOSE_PX = 80;
 
+/** Parent in the flat tree: assigned slot, then light parent, then shadow host. */
+function composedParent(el: Element): Element | null {
+  return el.assignedSlot ?? el.parentElement ?? ((el.getRootNode() as ShadowRoot).host || null);
+}
+function composedClosest(el: Element, selector: string): Element | null {
+  for (let n: Element | null = el; n; n = composedParent(n)) if (n.matches(selector)) return n;
+  return null;
+}
+function composedContains(root: Element, el: Element | null): boolean {
+  for (let n = el; n; n = composedParent(n)) if (n === root) return true;
+  return false;
+}
+/** Focusables in flat-tree order: descends into open shadow roots and forwarded slots. */
+function composedFocusables(children: Iterable<Element>, out: HTMLElement[] = []): HTMLElement[] {
+  for (const el of children) {
+    if (el instanceof HTMLSlotElement) {
+      composedFocusables(el.assignedElements({ flatten: true }), out);
+      continue;
+    }
+    if (el.shadowRoot) {
+      // Host-model elements (roving tabindex on the host) are focusable themselves.
+      if (!el.shadowRoot.delegatesFocus && el.matches(FOCUSABLE)) out.push(el as HTMLElement);
+      composedFocusables(el.shadowRoot.children, out);
+      continue;
+    }
+    if (el.matches(FOCUSABLE)) out.push(el as HTMLElement);
+    composedFocusables(el.children, out);
+  }
+  return out;
+}
+
 function deepActive(): Element | null {
   let a = document.activeElement;
   while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement;
@@ -114,9 +145,9 @@ export class PrismModal extends PrismElement {
 
   /** Light-DOM focusables in visual order: body first, then footer. */
   private contentFocusables(): HTMLElement[] {
-    const all = Array.from(this.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((e) => !e.closest('[slot="heading"]'));
-    const inFooter = (e: Element) => !!e.closest('[slot="footer"]');
-    const inHeader = (e: Element) => !!e.closest('[slot="header-actions"]');
+    const all = composedFocusables(this.children).filter((e) => !composedClosest(e, '[slot="heading"]'));
+    const inFooter = (e: Element) => !!composedClosest(e, '[slot="footer"]');
+    const inHeader = (e: Element) => !!composedClosest(e, '[slot="header-actions"]');
     return [...all.filter(inHeader), ...all.filter((e) => !inFooter(e) && !inHeader(e)), ...all.filter(inFooter)];
   }
 
@@ -135,7 +166,7 @@ export class PrismModal extends PrismElement {
       this.lockScroll(true);
       this.focusInitial();
     } else if (changed.get('open') === true) {
-      const hadFocus = this.contains(deepActive()) || this.renderRoot.contains(deepActive());
+      const hadFocus = composedContains(this, deepActive());
       if (dialog.open) {
         this.closingFromProperty = true;
         dialog.close();
@@ -163,7 +194,7 @@ export class PrismModal extends PrismElement {
             this.querySelectorAll<HTMLElement>(`[slot="footer"]:is(${FOCUSABLE}), [slot="footer"] :is(${FOCUSABLE})`),
           ).find((b) => b.getAttribute('data-variant') !== 'danger' && b.getAttribute('variant') !== 'danger')
         : null) ||
-      this.contentFocusables().find((e) => !e.closest('[slot="footer"]')) ||
+      this.contentFocusables().find((e) => !composedClosest(e, '[slot="footer"]')) ||
       this.renderRoot.querySelector<HTMLElement>('[part~="heading"]');
     pick?.focus();
   }
@@ -230,8 +261,8 @@ export class PrismModal extends PrismElement {
     if (event.key !== 'Tab') return;
     const close = this.renderRoot.querySelector<HTMLElement>('[part~="close-button"]');
     const items = [
-      ...this.contentFocusables().filter((e) => !e.closest('[slot="footer"]')),
-      ...this.contentFocusables().filter((e) => !!e.closest('[slot="footer"]')),
+      ...this.contentFocusables().filter((e) => !composedClosest(e, '[slot="footer"]')),
+      ...this.contentFocusables().filter((e) => !!composedClosest(e, '[slot="footer"]')),
     ];
     const ordered = [...(close ? [close] : []), ...items].filter(isFocusable);
     if (!ordered.length) return;

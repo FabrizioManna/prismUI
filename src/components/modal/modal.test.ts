@@ -91,4 +91,53 @@ describe('prism-modal (dev tests)', () => {
     expect(reason).toBe('api');
     expect(el.open).toBe(true);
   });
+
+  it('focus trap follows the flat tree: shadow-root controls and forwarded slots are cycled, focus restored on close', async () => {
+    class ShadowLinks extends HTMLElement {
+      constructor() {
+        super();
+        const root = this.attachShadow({ mode: 'open' });
+        root.innerHTML = '<prism-modal open heading="Menu"><slot></slot></prism-modal>';
+      }
+    }
+    if (!customElements.get('x-shadow-links')) customElements.define('x-shadow-links', ShadowLinks);
+    class InnerLink extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML = '<a href="#x">Inner</a>';
+      }
+    }
+    if (!customElements.get('x-inner-link')) customElements.define('x-inner-link', InnerLink);
+    const opener = document.createElement('button');
+    opener.textContent = 'Open';
+    document.body.append(opener);
+    opener.focus();
+    const host = document.createElement('x-shadow-links');
+    host.innerHTML = '<x-inner-link></x-inner-link><button>Light</button>';
+    document.body.append(host);
+    const modal = host.shadowRoot!.querySelector('prism-modal') as PrismModal;
+    await modal.updateComplete;
+    const inner = host.querySelector('x-inner-link')!.shadowRoot!.querySelector('a')!;
+    const deep = () => {
+      let a = document.activeElement;
+      while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement;
+      return a;
+    };
+    expect(deep()).toBe(inner); // initial focus: first content focusable, inside a shadow root behind a slot
+    const close = modal.shadowRoot!.querySelector<HTMLElement>('[part~="close-button"]')!;
+    const tab = (shiftKey = false) =>
+      deep()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey, bubbles: true, composed: true }));
+    tab();
+    expect(deep()).toBe(host.querySelector('button'));
+    tab();
+    expect(deep()).toBe(close);
+    tab();
+    expect(deep()).toBe(inner);
+    tab(true);
+    expect(deep()).toBe(close);
+    tab();
+    modal.open = false;
+    await modal.updateComplete;
+    expect(document.activeElement).toBe(opener);
+  });
 });
