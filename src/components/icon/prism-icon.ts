@@ -1,7 +1,20 @@
 import { html, nothing, unsafeCSS } from 'lit';
 import { property } from 'lit/decorators.js';
 import { unsafeSVG } from 'lit/directives/unsafe-svg.js';
-import { Check, ChevronDown, CircleAlert, Eye, EyeOff, Info, Minus, X } from 'lucide-static';
+import {
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+  CircleAlert,
+  Eye,
+  EyeOff,
+  Info,
+  Minus,
+  X,
+} from 'lucide-static';
 import { PrismElement } from '../../core/prism-element.js';
 import styles from './prism-icon.css?inline';
 
@@ -78,6 +91,10 @@ export class PrismIcon extends PrismElement {
 PrismIcon.register({
   'prism:check': Check,
   'prism:chevron-down': ChevronDown,
+  'prism:chevron-left': ChevronLeft,
+  'prism:chevron-right': ChevronRight,
+  'prism:chevrons-left': ChevronsLeft,
+  'prism:chevrons-right': ChevronsRight,
   'prism:alert': CircleAlert,
   'prism:info': Info,
   'prism:eye': Eye,

@@ -22,4 +22,13 @@ export const it: PrismStrings = {
   cancel: 'Annulla',
   back: 'Indietro',
   closeTab: 'Chiudi {label}',
+  pagination: 'Paginazione',
+  page: 'Pagina {page}',
+  pageOf: 'Pagina {page} di {total}',
+  previousPage: 'Pagina precedente',
+  nextPage: 'Pagina successiva',
+  firstPage: 'Prima pagina',
+  lastPage: 'Ultima pagina',
+  rowsPerPage: 'Righe per pagina',
+  goToPage: 'Vai alla pagina',
 };

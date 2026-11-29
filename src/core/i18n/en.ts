@@ -20,6 +20,15 @@ export const en = {
   cancel: 'Cancel',
   back: 'Back',
   closeTab: 'Close {label}',
+  pagination: 'Pagination',
+  page: 'Page {page}',
+  pageOf: 'Page {page} of {total}',
+  previousPage: 'Previous page',
+  nextPage: 'Next page',
+  firstPage: 'First page',
+  lastPage: 'Last page',
+  rowsPerPage: 'Rows per page',
+  goToPage: 'Go to page',
 };
 
 export type PrismStrings = typeof en;

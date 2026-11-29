@@ -17,3 +17,4 @@ export * from './components/menu/define.js';
 export * from './components/badge/define.js';
 export * from './components/card/define.js';
 export * from './components/tabs/define.js';
+export * from './components/pagination/define.js';

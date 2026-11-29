@@ -1,0 +1,109 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--prism-space-3);
+}
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--prism-pagination-gap, var(--prism-space-1));
+}
+.item {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: var(--prism-pagination-item-size, max(var(--prism-target-min), var(--prism-control-height-md)));
+  min-block-size: var(--prism-pagination-item-size, max(var(--prism-target-min), var(--prism-control-height-md)));
+  padding: 0 var(--prism-space-2);
+  border: 0;
+  border-radius: var(--prism-radius-md);
+  background: transparent;
+  color: var(--prism-color-text-secondary);
+  font: inherit;
+  font-size: var(--prism-text-sm);
+  font-weight: var(--prism-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+}
+.item:hover {
+  background: var(--prism-glass-surface-solid-2);
+  color: var(--prism-color-text-primary);
+}
+.item[aria-current='page'] {
+  background: var(--prism-pagination-current-bg, var(--prism-color-primary));
+  color: var(--prism-pagination-current-color, var(--prism-color-primary-on));
+}
+.item[aria-disabled='true'] {
+  background: transparent;
+  color: var(--prism-color-text-muted);
+  cursor: not-allowed;
+}
+.item:focus {
+  outline: none;
+}
+.item:focus-visible {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  outline-offset: var(--prism-focus-ring-width);
+  box-shadow: 0 0 0 var(--prism-focus-ring-width) var(--prism-focus-ring-inner);
+}
+:host(:dir(rtl)) .chevron {
+  transform: scaleX(-1);
+}
+.ellipsis {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--prism-space-6);
+  color: var(--prism-color-text-muted);
+}
+.summary {
+  padding: 0 var(--prism-space-2);
+  color: var(--prism-color-text-primary);
+  font-size: var(--prism-text-sm);
+  white-space: nowrap;
+}
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--prism-space-3);
+}
+.jump-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--prism-space-2);
+  color: var(--prism-color-text-primary);
+  font-size: var(--prism-text-sm);
+}
+.jump {
+  box-sizing: border-box;
+  inline-size: 5rem;
+  min-block-size: max(var(--prism-target-min), var(--prism-control-height-md));
+  padding: 0 var(--prism-space-2);
+  border: var(--prism-control-border-width) solid var(--prism-control-border);
+  border-radius: var(--prism-radius-md);
+  background: var(--prism-glass-surface-solid-1);
+  color: var(--prism-color-text-primary);
+  font: inherit;
+}
+.jump:focus-visible {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  outline-offset: var(--prism-focus-ring-width);
+}
+/* Mobile first: touch size and spacing below sm. The class comes from a MediaQueryController because WebKit does
+   not re-evaluate media queries of an adopted stylesheet shared with instances created at another viewport. */
+.base.below-sm .list {
+  gap: var(--prism-space-2);
+}
+.base.below-sm .item,
+.base.below-sm .jump {
+  min-inline-size: var(--prism-target-min-touch);
+  min-block-size: var(--prism-target-min-touch);
+}
