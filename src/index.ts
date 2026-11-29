@@ -22,3 +22,4 @@ export * from './components/alert/define.js';
 export * from './components/toast/define.js';
 export * from './components/radio-group/define.js';
 export * from './components/switch/define.js';
+export * from './components/datatable/define.js';
