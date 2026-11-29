@@ -74,13 +74,17 @@
 }
 .filter {
   inline-size: 100%;
+  /* never narrower than the target (24px fine pointer, 44px coarse), even in tight filter cells */
+  min-inline-size: var(--prism-target-min);
 }
 .range-pair {
   display: flex;
   gap: var(--prism-space-1);
 }
 .range {
-  inline-size: 50%;
+  flex: 1 1 0;
+  inline-size: auto;
+  min-inline-size: max(var(--prism-target-min), calc(14 * var(--prism-space-unit)));
 }
 .edit {
   inline-size: 100%;
@@ -257,7 +261,7 @@ thead th {
 tbody td {
   color: var(--prism-color-text-primary);
 }
-:host([striped]) tbody tr:nth-child(even) > td {
+:host([striped]) tbody tr:nth-child(even):not(.selected) > td {
   background: var(--prism-glass-surface-solid-3);
 }
 @media (hover: hover) {

@@ -744,6 +744,9 @@ export class PrismDatatable<T extends object = Row> extends PrismElement {
     </svg>`;
   }
 
+  /** Inner controls (pagination, "Sort by") keep their own notifications: only the table's requests reach the host. */
+  private stopInner = (e: Event) => e.stopPropagation();
+
   private renderFilterControl(col: PrismColumn<T>, withLabel: boolean) {
     const name = this.t('filterColumn', { column: col.header });
     const f = this.filters?.[col.key];
@@ -791,8 +794,8 @@ export class PrismDatatable<T extends object = Row> extends PrismElement {
             inputmode="decimal"
             data-focus=${`${focusKey}:${which}`}
             tabindex=${ifDefined(tab)}
-            aria-label=${`${name} (${which})`}
-            placeholder=${which}
+            aria-label=${this.t(which === 'min' ? 'rangeMin' : 'rangeMax', { label: name })}
+            placeholder=${this.t(which === 'min' ? 'rangeMinShort' : 'rangeMaxShort')}
             .value=${live(shown)}
             @input=${(e: Event) => this.draft(key, (e.target as HTMLInputElement).value, commit)}
             @keydown=${(e: KeyboardEvent) => e.key === 'Enter' && this.flush(key, commit)}
@@ -852,6 +855,8 @@ export class PrismDatatable<T extends object = Row> extends PrismElement {
               @prism-change=${this.onSortSelect}
               @prism-open-request=${this.innerOpen}
               @prism-close-request=${this.innerClose}
+              @prism-open=${this.stopInner}
+              @prism-close=${this.stopInner}
             >
               <prism-option value="">${this.t('sortNone')}</prism-option> ${sortCols.map(
                 (c) =>
@@ -1278,8 +1283,11 @@ export class PrismDatatable<T extends object = Row> extends PrismElement {
         .strings=${this.strings}
         @prism-page-change=${this.onPageChange}
         @prism-page-size-change=${this.onPageSizeChange}
-        @prism-navigate=${(e: Event) => e.stopPropagation()}
-        @prism-invalid=${(e: Event) => e.stopPropagation()}
+        @prism-navigate=${this.stopInner}
+        @prism-invalid=${this.stopInner}
+        @prism-open=${this.stopInner}
+        @prism-close=${this.stopInner}
+        @prism-change=${this.stopInner}
       ></prism-pagination>
     </div>`;
   }
