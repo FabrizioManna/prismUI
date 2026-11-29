@@ -341,7 +341,8 @@ Notes:
 - Set state through **properties** (`el.checked = …`, `el.open = …`). Boolean attributes are fine for the initial HTML, but properties are the source of truth.
 - If you remove the `prism-change` listener on the switch, clicking it does nothing: that is the controlled contract, not a bug.
 - `<prism-modal placement="end">` turns the same modal into a drawer, with the same events.
-- The modal has no trigger of its own, so it never emits `prism-open-request`: your button opens it. For a "Cancel" button inside the modal you can also call `modal.requestClose('api')`, which only emits `prism-close-request`.
+- The modal has no trigger of its own, so it never emits `prism-open-request`: your button opens it. For a "Cancel" button inside the modal you can also call `modal.requestClose()` (reason `'api'` by default), which only emits `prism-close-request` and never changes `open`: your listener closes it as for any other request.
+- If the browser closes the dialog by itself, `prism-close-request` arrives with `detail.forced === true` and is not cancelable: set `open = false` (focus has already gone back to the opener).
 - The modal title is the `heading` attribute (no component uses `title`, which would also show a native tooltip); actions go in the `footer` slot.
 
 ## 8. Example: Angular

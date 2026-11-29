@@ -1,0 +1,145 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: contents;
+}
+.dialog {
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  inline-size: min(var(--prism-modal-width, 560px), calc(100vw - 2 * var(--prism-space-4)));
+  max-inline-size: none;
+  max-block-size: var(--prism-modal-max-height, calc(100dvh - 2 * var(--prism-space-4)));
+  margin: auto;
+  padding: 0;
+  border: var(--prism-control-border-width) solid var(--prism-modal-border);
+  border-radius: var(--prism-modal-radius, var(--prism-radius-2xl));
+  background: var(--prism-modal-surface, var(--prism-glass-surface-solid-4));
+  box-shadow: var(--prism-shadow-4);
+  color: var(--prism-color-text-primary);
+  overflow: hidden;
+}
+.dialog[open] {
+  display: flex;
+}
+:host([size='sm']) .dialog {
+  inline-size: min(var(--prism-modal-width, 400px), calc(100vw - 2 * var(--prism-space-4)));
+}
+:host([size='lg']) .dialog {
+  inline-size: min(var(--prism-modal-width, 800px), calc(100vw - 2 * var(--prism-space-4)));
+}
+.dialog::backdrop {
+  background: var(--prism-modal-backdrop, var(--prism-scrim));
+}
+.dialog[data-layout='fullscreen'] {
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.dialog[data-layout='sheet'] {
+  inset: auto 0 0 0;
+  inline-size: 100vw;
+  max-block-size: 85dvh;
+  margin: 0;
+  border-radius: var(--prism-radius-2xl) var(--prism-radius-2xl) 0 0;
+  padding-block-end: env(safe-area-inset-bottom);
+}
+.dialog[data-layout='drawer'] {
+  margin: 0;
+  border-radius: 0;
+  inline-size: min(var(--prism-modal-drawer-size, 400px), 100vw);
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  inset-block: 0;
+}
+:host([placement='end']) .dialog {
+  inset-inline: auto 0;
+}
+:host([placement='start']) .dialog {
+  inset-inline: 0 auto;
+}
+:host([placement='top']) .dialog,
+:host([placement='bottom']) .dialog {
+  inline-size: 100vw;
+  block-size: auto;
+  max-block-size: min(var(--prism-modal-drawer-size, 400px), 100dvh);
+  inset-inline: 0;
+}
+:host([placement='top']) .dialog {
+  inset-block: 0 auto;
+}
+:host([placement='bottom']) .dialog {
+  inset-block: auto 0;
+}
+.handle {
+  align-self: center;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 4px;
+  margin-block-start: var(--prism-space-2);
+  border-radius: var(--prism-radius-full);
+  background: var(--prism-control-border);
+}
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--prism-space-2);
+  padding: var(--prism-space-2) var(--prism-space-2) var(--prism-space-2)
+    var(--prism-modal-padding, var(--prism-space-5));
+}
+.heading {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--prism-text-lg);
+  font-weight: var(--prism-weight-semibold);
+}
+.heading:focus {
+  outline: none;
+}
+.close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-inline-size: var(--prism-target-min);
+  min-block-size: var(--prism-target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--prism-radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  padding: 0 var(--prism-modal-padding, var(--prism-space-5)) var(--prism-space-4);
+}
+.footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--prism-space-2);
+  padding: var(--prism-space-3) var(--prism-modal-padding, var(--prism-space-5));
+}
+.footer:not(:has(slot[name='footer'] *)) {
+  padding: 0;
+}
+@media (max-width: 639.98px) {
+  .dialog[data-layout='fullscreen'] .footer ::slotted(*) {
+    flex: 1 1 auto;
+  }
+}
+/* Mobile layouts: the close button keeps the touch size whatever the pointer (ux-spec §4.1). */
+.dialog[data-layout='fullscreen'] .close,
+.dialog[data-layout='sheet'] .close {
+  min-inline-size: var(--prism-target-min-touch);
+  min-block-size: var(--prism-target-min-touch);
+}

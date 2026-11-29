@@ -59,6 +59,11 @@ export default tseslint.config(
   {
     // QA acceptance suites and helpers poke at internals of shadow roots and CDP payloads.
     files: ['test/qa/**/*.ts', 'src/components/**/prism-*.test.ts'],
-    rules: { '@typescript-eslint/no-explicit-any': 'off', '@typescript-eslint/no-non-null-assertion': 'off' },
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/no-non-null-assertion': 'off',
+      // the modal suite checks the [autofocus] initial-focus rule
+      'lit-a11y/no-autofocus': 'off',
+    },
   },
 );
