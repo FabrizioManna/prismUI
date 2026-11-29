@@ -16,6 +16,7 @@ export const en = {
   characterLimit: 'Character limit reached',
   errorPrefix: 'Error:',
   selectPlaceholder: 'Select…',
+  moreInfo: 'More information',
 };
 
 export type PrismStrings = typeof en;

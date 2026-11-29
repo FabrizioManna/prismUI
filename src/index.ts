@@ -12,3 +12,4 @@ export * from './components/textarea/define.js';
 export * from './components/checkbox/define.js';
 export * from './components/dropdown/define.js';
 export * from './components/modal/define.js';
+export * from './components/tooltip/define.js';

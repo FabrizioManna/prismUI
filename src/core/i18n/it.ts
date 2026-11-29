@@ -18,4 +18,5 @@ export const it: PrismStrings = {
   characterLimit: 'Limite di caratteri raggiunto',
   errorPrefix: 'Errore:',
   selectPlaceholder: 'Seleziona…',
+  moreInfo: 'Altre informazioni',
 };

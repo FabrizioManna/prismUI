@@ -1,0 +1,55 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: inline-block;
+}
+.tooltip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  max-inline-size: min(var(--prism-tooltip-max-width, var(--_max-width, 280px)), calc(100vw - 8px));
+  padding: var(--prism-space-1) var(--prism-space-2);
+  border: var(--prism-control-border-width) solid var(--prism-modal-border);
+  border-radius: var(--prism-tooltip-radius, var(--prism-radius-md));
+  background: var(--prism-tooltip-surface, var(--prism-glass-surface-solid-4));
+  color: var(--prism-tooltip-color, var(--prism-color-text-primary));
+  font-size: var(--prism-text-sm);
+  overflow: visible;
+}
+.arrow {
+  position: absolute;
+  inline-size: var(--prism-tooltip-arrow-size, 8px);
+  block-size: var(--prism-tooltip-arrow-size, 8px);
+  background: inherit;
+  rotate: 45deg;
+  pointer-events: none;
+}
+.tooltip[data-side='top'] .arrow {
+  inset-block-end: calc(var(--prism-tooltip-arrow-size, 8px) / -2);
+  inset-inline-start: calc(50% - var(--prism-tooltip-arrow-size, 8px) / 2);
+}
+.tooltip[data-side='bottom'] .arrow {
+  inset-block-start: calc(var(--prism-tooltip-arrow-size, 8px) / -2);
+  inset-inline-start: calc(50% - var(--prism-tooltip-arrow-size, 8px) / 2);
+}
+.tooltip[data-side='left'] .arrow {
+  right: calc(var(--prism-tooltip-arrow-size, 8px) / -2);
+  top: calc(50% - var(--prism-tooltip-arrow-size, 8px) / 2);
+}
+.tooltip[data-side='right'] .arrow {
+  left: calc(var(--prism-tooltip-arrow-size, 8px) / -2);
+  top: calc(50% - var(--prism-tooltip-arrow-size, 8px) / 2);
+}
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--prism-target-min);
+  min-block-size: var(--prism-target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--prism-radius-full);
+  background: transparent;
+  color: var(--prism-color-text-secondary);
+  cursor: pointer;
+}
