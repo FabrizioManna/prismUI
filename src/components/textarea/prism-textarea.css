@@ -22,6 +22,11 @@
   display: flex;
   --_border: var(--prism-textarea-border-color, var(--prism-control-border));
   background: var(--prism-textarea-bg, var(--prism-glass-surface-solid-1));
+  -webkit-backdrop-filter: var(
+    --prism-glass-nested,
+    blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate))
+  );
+  backdrop-filter: var(--prism-glass-nested, blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate)));
   border: 0;
   box-shadow: inset 0 0 0 var(--prism-control-border-width) var(--_border);
   border-radius: var(--prism-textarea-radius, var(--prism-radius-lg));

@@ -4,6 +4,7 @@ import { PrismElement } from '../../core/prism-element.js';
 import { OverlayStateController } from '../../core/controllers/overlay-state-controller.js';
 import { MediaQueryController } from '../../core/controllers/media-query-controller.js';
 import { IdController } from '../../core/controllers/id-controller.js';
+import { HasSlotController } from '../../core/controllers/has-slot-controller.js';
 import { LocalizeController } from '../../core/i18n/localize-controller.js';
 import type { PrismOverlayReason } from '../../core/events.js';
 import type { PrismStrings } from '../../core/i18n/i18n.js';
@@ -82,6 +83,7 @@ export class PrismModal extends PrismElement {
   private readonly belowSm = new MediaQueryController(this, BELOW_SM);
   private readonly ids = new IdController(this);
   private readonly localize = new LocalizeController(this);
+  private readonly hasSlot = new HasSlotController(this, ['footer']);
   private invoker: Element | null = null;
   private closingFromProperty = false;
   private forcedSent = false;
@@ -297,7 +299,9 @@ export class PrismModal extends PrismElement {
         }
       </header>
       <div part="body" class="body"><slot></slot></div>
-      <footer part="footer" class="footer"><slot name="footer"></slot></footer>
+      <footer part="footer" class=${this.hasSlot.test('footer') ? 'footer' : 'footer empty'}>
+        <slot name="footer"></slot>
+      </footer>
     </dialog>`;
   }
 }

@@ -15,9 +15,18 @@
   border: var(--prism-control-border-width) solid var(--prism-modal-border);
   border-radius: var(--prism-modal-radius, var(--prism-radius-2xl));
   background: var(--prism-modal-surface, var(--prism-glass-surface-solid-4));
+  -webkit-backdrop-filter: var(
+    --prism-glass-nested,
+    blur(var(--prism-glass-blur-lg)) saturate(var(--prism-glass-saturate))
+  );
+  backdrop-filter: var(--prism-glass-nested, blur(var(--prism-glass-blur-lg)) saturate(var(--prism-glass-saturate)));
   box-shadow: var(--prism-shadow-4);
   color: var(--prism-color-text-primary);
   overflow: hidden;
+}
+/* One blur level per area: fields, cards and popups inside the panel do not blur again. */
+.dialog > * {
+  --prism-glass-nested: none;
 }
 .dialog[open] {
   display: flex;
@@ -129,7 +138,16 @@
   gap: var(--prism-space-2);
   padding: var(--prism-space-3) var(--prism-modal-padding, var(--prism-space-5));
 }
-.footer:not(:has(slot[name='footer'] *)) {
+.footer {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.footer ::slotted(*) {
+  max-inline-size: 100%;
+}
+/* Empty footer: the class comes from HasSlotController (`:has()` cannot see slotted nodes). */
+.footer.empty {
   padding: 0;
 }
 @media (max-width: 639.98px) {

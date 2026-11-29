@@ -12,7 +12,7 @@ describe('prism-tokens.css', () => {
       expect(Number(read(`--prism-glass-surface-solid-${i}-alpha`))).toBeGreaterThanOrEqual(0.85);
   });
 
-  it('text-bearing glass surfaces are opaque >= 90% in dark, via .dark and the [data-theme="dark"] alias', () => {
+  it('text-bearing glass surfaces are opaque >= 78% in dark (AA floor 0.77 from scripts/contrast.py), via .dark and the [data-theme="dark"] alias', () => {
     for (const apply of [
       () => document.documentElement.classList.add('dark'),
       () => document.documentElement.setAttribute('data-theme', 'dark'),
@@ -21,7 +21,7 @@ describe('prism-tokens.css', () => {
       document.documentElement.removeAttribute('data-theme');
       apply();
       for (let i = 0; i <= 4; i++)
-        expect(Number(read(`--prism-glass-surface-solid-${i}-alpha`))).toBeGreaterThanOrEqual(0.9);
+        expect(Number(read(`--prism-glass-surface-solid-${i}-alpha`))).toBeGreaterThanOrEqual(0.78);
       expect(read('color-scheme')).toBe('dark');
     }
   });

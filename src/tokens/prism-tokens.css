@@ -780,10 +780,9 @@
 .dark, [data-theme="dark"] {
   /* Dark-theme AA fixes (QA BUG-BADGE-01/02, BUG-MENU-01, BUG-BUTTON-01; Manager 29/11). They override the
      Graphic Designer block; light values unchanged. TODO(tokens): move into visual-tokens.md.
-     - danger is also a text colour (menu item, errors) and the dot colour: red-400 on the dark glass,
+     - danger is also a text colour (menu item, errors) and the dot colour: red-300 on the dark glass (was red-400),
        with a dark on-colour for solid fills (danger button, solid badge);
      - primary hover: blue-700 keeps white labels >= 4.5:1. */
-  --prism-color-danger: #f87171;
   --prism-color-danger-on: #450a0a;
   --prism-color-primary-hover: #1d4ed8;
   --prism-color-neutral-on: #0f172a;
@@ -791,15 +790,31 @@
   --prism-color-warning-hover: color-mix(in oklab, var(--prism-color-warning), white 12%);
   --prism-color-danger-hover: color-mix(in oklab, var(--prism-color-danger), white 12%);
   --prism-color-info-hover: color-mix(in oklab, var(--prism-color-info), white 12%);
+  /* Translucent dark glass (Manager demo 29/11): lower solid/slab alphas so the blurred backdrop shows. The AA
+     floor on the worst backdrop (#ffffff) was set by danger and link text: they move to red-300 / blue-300, which
+     also keeps dark labels on danger fills >= 4.5:1. Floor with these colours: solid-0 0.77. Light unchanged. */
+  --prism-color-danger: #fca5a5;
+  --prism-color-link: #93c5fd;
+  --prism-glass-surface-solid-0-alpha: 0.78;
+  --prism-glass-surface-solid-1-alpha: 0.82;
+  --prism-glass-surface-solid-2-alpha: 0.86;
+  --prism-glass-surface-solid-3-alpha: 0.90;
+  --prism-glass-surface-solid-4-alpha: 0.92;
+  --prism-glass-surface-solid-0: rgba(15, 23, 42, 0.78);
+  --prism-glass-surface-solid-1: rgba(15, 23, 42, 0.82);
+  --prism-glass-surface-solid-2: rgba(15, 23, 42, 0.86);
+  --prism-glass-surface-solid-3: rgba(15, 23, 42, 0.90);
+  --prism-glass-surface-solid-4: rgba(15, 23, 42, 0.92);
+  --prism-glass-slab-alpha: 0.82;
+  --prism-glass-slab: rgba(15, 23, 42, 0.82);
 }
 @media (prefers-color-scheme: dark) {
 [data-theme="auto"] {
   /* Dark-theme AA fixes (QA BUG-BADGE-01/02, BUG-MENU-01, BUG-BUTTON-01; Manager 29/11). They override the
      Graphic Designer block; light values unchanged. TODO(tokens): move into visual-tokens.md.
-     - danger is also a text colour (menu item, errors) and the dot colour: red-400 on the dark glass,
+     - danger is also a text colour (menu item, errors) and the dot colour: red-300 on the dark glass (was red-400),
        with a dark on-colour for solid fills (danger button, solid badge);
      - primary hover: blue-700 keeps white labels >= 4.5:1. */
-  --prism-color-danger: #f87171;
   --prism-color-danger-on: #450a0a;
   --prism-color-primary-hover: #1d4ed8;
   --prism-color-neutral-on: #0f172a;
@@ -807,7 +822,66 @@
   --prism-color-warning-hover: color-mix(in oklab, var(--prism-color-warning), white 12%);
   --prism-color-danger-hover: color-mix(in oklab, var(--prism-color-danger), white 12%);
   --prism-color-info-hover: color-mix(in oklab, var(--prism-color-info), white 12%);
+  /* Translucent dark glass (Manager demo 29/11): lower solid/slab alphas so the blurred backdrop shows. The AA
+     floor on the worst backdrop (#ffffff) was set by danger and link text: they move to red-300 / blue-300, which
+     also keeps dark labels on danger fills >= 4.5:1. Floor with these colours: solid-0 0.77. Light unchanged. */
+  --prism-color-danger: #fca5a5;
+  --prism-color-link: #93c5fd;
+  --prism-glass-surface-solid-0-alpha: 0.78;
+  --prism-glass-surface-solid-1-alpha: 0.82;
+  --prism-glass-surface-solid-2-alpha: 0.86;
+  --prism-glass-surface-solid-3-alpha: 0.90;
+  --prism-glass-surface-solid-4-alpha: 0.92;
+  --prism-glass-surface-solid-0: rgba(15, 23, 42, 0.78);
+  --prism-glass-surface-solid-1: rgba(15, 23, 42, 0.82);
+  --prism-glass-surface-solid-2: rgba(15, 23, 42, 0.86);
+  --prism-glass-surface-solid-3: rgba(15, 23, 42, 0.90);
+  --prism-glass-surface-solid-4: rgba(15, 23, 42, 0.92);
+  --prism-glass-slab-alpha: 0.82;
+  --prism-glass-slab: rgba(15, 23, 42, 0.82);
 }
+}
+
+/* The translucent dark values above come after the Graphic Designer block: re-assert its opaque fallbacks. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .dark, [data-theme="dark"] {
+    --prism-glass-surface-solid-0: var(--prism-surface-opaque-0);
+    --prism-glass-surface-solid-1: var(--prism-surface-opaque-1);
+    --prism-glass-surface-solid-2: var(--prism-surface-opaque-2);
+    --prism-glass-surface-solid-3: var(--prism-surface-opaque-3);
+    --prism-glass-surface-solid-4: var(--prism-surface-opaque-4);
+    --prism-glass-slab: var(--prism-surface-opaque-0);
+  }
+  @media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    --prism-glass-surface-solid-0: var(--prism-surface-opaque-0);
+    --prism-glass-surface-solid-1: var(--prism-surface-opaque-1);
+    --prism-glass-surface-solid-2: var(--prism-surface-opaque-2);
+    --prism-glass-surface-solid-3: var(--prism-surface-opaque-3);
+    --prism-glass-surface-solid-4: var(--prism-surface-opaque-4);
+    --prism-glass-slab: var(--prism-surface-opaque-0);
+  }
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dark, [data-theme="dark"] {
+    --prism-glass-surface-solid-0: var(--prism-surface-opaque-0);
+    --prism-glass-surface-solid-1: var(--prism-surface-opaque-1);
+    --prism-glass-surface-solid-2: var(--prism-surface-opaque-2);
+    --prism-glass-surface-solid-3: var(--prism-surface-opaque-3);
+    --prism-glass-surface-solid-4: var(--prism-surface-opaque-4);
+    --prism-glass-slab: var(--prism-surface-opaque-0);
+  }
+  @media (prefers-color-scheme: dark) {
+  [data-theme="auto"] {
+    --prism-glass-surface-solid-0: var(--prism-surface-opaque-0);
+    --prism-glass-surface-solid-1: var(--prism-surface-opaque-1);
+    --prism-glass-surface-solid-2: var(--prism-surface-opaque-2);
+    --prism-glass-surface-solid-3: var(--prism-surface-opaque-3);
+    --prism-glass-surface-solid-4: var(--prism-surface-opaque-4);
+    --prism-glass-slab: var(--prism-surface-opaque-0);
+  }
+  }
 }
 
 /* Manual switches from the UX spec (architecture §7.5): same effect as prefers-reduced-transparency,

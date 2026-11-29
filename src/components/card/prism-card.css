@@ -32,6 +32,10 @@
 :host([padding='lg']) {
   --_pad: var(--prism-space-6);
 }
+/* One blur level per area: what the card contains does not blur again. */
+.base > * {
+  --prism-glass-nested: none;
+}
 .base {
   position: relative;
   display: flex;
@@ -43,7 +47,14 @@
   border-radius: var(--prism-card-radius, var(--prism-radius-xl));
   background: var(--prism-card-surface, var(--_surface));
   box-shadow: var(--prism-card-shadow, var(--_shadow));
-  backdrop-filter: var(--prism-card-blur, none);
+  -webkit-backdrop-filter: var(
+    --prism-card-blur,
+    var(--prism-glass-nested, blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate)))
+  );
+  backdrop-filter: var(
+    --prism-card-blur,
+    var(--prism-glass-nested, blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate)))
+  );
   color: var(--prism-color-text-primary);
 }
 :host([variant='outlined']) .base {

@@ -24,6 +24,11 @@
   border: var(--prism-control-border-width) solid var(--prism-control-border);
   border-radius: var(--prism-dropdown-radius, var(--prism-radius-lg));
   background: var(--prism-dropdown-surface, var(--prism-glass-surface-solid-3));
+  -webkit-backdrop-filter: var(
+    --prism-glass-nested,
+    blur(var(--prism-glass-blur-lg)) saturate(var(--prism-glass-saturate))
+  );
+  backdrop-filter: var(--prism-glass-nested, blur(var(--prism-glass-blur-lg)) saturate(var(--prism-glass-saturate)));
   box-shadow: var(--prism-dropdown-shadow, var(--prism-shadow-3));
   color: var(--prism-color-text-primary);
 }
@@ -40,6 +45,11 @@
   border: 0;
   border-radius: var(--prism-radius-lg) var(--prism-radius-lg) 0 0;
   background: var(--prism-dropdown-surface, var(--prism-glass-surface-solid-3));
+  -webkit-backdrop-filter: var(
+    --prism-glass-nested,
+    blur(var(--prism-glass-blur-lg)) saturate(var(--prism-glass-saturate))
+  );
+  backdrop-filter: var(--prism-glass-nested, blur(var(--prism-glass-blur-lg)) saturate(var(--prism-glass-saturate)));
   color: var(--prism-color-text-primary);
 }
 .sheet::backdrop {
