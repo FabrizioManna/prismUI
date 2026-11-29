@@ -145,7 +145,11 @@ export class PrismRadioGroup extends FormAssociatedMixin(PrismElement) {
     // Exactly one Tab stop: the selected radio, or the first enabled one.
     const enabled = radios.filter((r) => !r.disabled && !groupDisabled);
     const stop = enabled.find((r) => r.checked) ?? enabled[0];
-    for (const r of radios) r.tabIndex = r === stop ? 0 : -1;
+    for (const r of radios) {
+      // Disabled radios get no tabindex at all: -1 would still let a click focus them (BUG-RADIO-01).
+      if (r.disabled || groupDisabled) r.removeAttribute('tabindex');
+      else r.tabIndex = r === stop ? 0 : -1;
+    }
   }
 
   override render() {
