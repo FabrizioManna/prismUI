@@ -203,15 +203,21 @@ describe('prism-toast-region', () => {
   });
 
   it('AC-TOAST-06 hovering pauses the timer; on leave it resumes with the time left, at least 2 s', async () => {
+    // Deterministic hover (OSS-TOAST-06): pointerenter/pointerleave are dispatched on the toast host, where the
+    // component listens, instead of moving the real mouse (on WebKit userEvent.hover under fake timers let the
+    // clock run before the pause). The real mouse is parked outside so it cannot add its own enter/leave.
     await parkMouse();
     vi.useFakeTimers(FAKE);
     const rec = recordEvents();
     const r = await regionOf([{ id: 'h', message: 'Passa sopra.' }]);
+    const toast = toasts(r)[0]!;
+    const pointer = (type: 'pointerenter' | 'pointerleave') =>
+      toast.dispatchEvent(new PointerEvent(type, { pointerType: 'mouse', pointerId: 1, isPrimary: true }));
     await advance(5000);
-    await userEvent.hover(part(toasts(r)[0]!, 'message'));
+    pointer('pointerenter');
     await advance(30000);
     expect(rec.count(EV.toastDismiss), 'paused while hovered').toBe(0);
-    await userEvent.hover(document.querySelector('[data-qa-outside]')!);
+    pointer('pointerleave');
     await advance(1999);
     expect(rec.count(EV.toastDismiss), 'resumes with >= 2 s (1 s was left)').toBe(0);
     await advance(1);
