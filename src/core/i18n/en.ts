@@ -17,6 +17,8 @@ export const en = {
   errorPrefix: 'Error:',
   selectPlaceholder: 'Select…',
   moreInfo: 'More information',
+  cancel: 'Cancel',
+  back: 'Back',
 };
 
 export type PrismStrings = typeof en;

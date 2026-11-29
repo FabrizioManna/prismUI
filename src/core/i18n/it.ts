@@ -19,4 +19,6 @@ export const it: PrismStrings = {
   errorPrefix: 'Errore:',
   selectPlaceholder: 'Seleziona…',
   moreInfo: 'Altre informazioni',
+  cancel: 'Annulla',
+  back: 'Indietro',
 };

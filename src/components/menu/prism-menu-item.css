@@ -1,0 +1,83 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: block;
+  outline: none;
+  cursor: pointer;
+}
+.base {
+  display: flex;
+  align-items: center;
+  gap: var(--prism-space-2);
+  box-sizing: border-box;
+  min-block-size: max(var(--prism-target-min), var(--prism-menu-item-height, var(--prism-control-height-sm)));
+  padding: 0 var(--prism-menu-item-padding-inline, var(--prism-space-3));
+  border-radius: var(--prism-radius-md);
+  color: var(--prism-color-text-primary);
+  font-size: var(--prism-text-sm);
+}
+:host([size='md']) .base {
+  min-block-size: max(var(--prism-target-min), var(--prism-menu-item-height, var(--prism-control-height-md)));
+}
+:host(:hover) .base,
+:host(:focus) .base {
+  background: var(--prism-menu-item-hover-bg, var(--prism-glass-surface-solid-2));
+}
+:host(:focus-visible) .base {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  outline-offset: calc(-1 * var(--prism-focus-ring-width));
+  box-shadow: inset 0 0 0 calc(2 * var(--prism-focus-ring-width)) var(--prism-focus-ring-inner);
+}
+:host([variant='danger']) .base {
+  color: var(--prism-menu-item-danger-color, var(--prism-color-danger));
+}
+:host([disabled]) .base {
+  color: var(--prism-color-text-muted);
+  cursor: not-allowed;
+}
+.checkmark {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1rem;
+  flex: none;
+}
+.dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--prism-radius-full);
+  background: currentColor;
+}
+.prefix {
+  display: contents;
+}
+.label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.description {
+  color: var(--prism-color-text-secondary);
+  font-size: var(--prism-text-xs);
+}
+.shortcut {
+  display: var(--_prism-menu-shortcut-display, inline);
+  margin-inline-start: auto;
+  color: var(--prism-color-text-secondary);
+  font-size: var(--prism-text-xs);
+}
+@media (pointer: coarse) {
+  .shortcut {
+    display: none;
+  }
+}
+.submenu-icon {
+  margin-inline-start: auto;
+  rotate: -90deg;
+}
+:host(:dir(rtl)) .submenu-icon {
+  rotate: 90deg;
+}
+/* Sheet page: the open item shows only its submenu. */
+:host([open]) .base {
+  background: transparent;
+}
