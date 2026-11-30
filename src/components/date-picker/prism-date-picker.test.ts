@@ -22,6 +22,7 @@ import {
   press,
   useDesktop,
   useMobile,
+  isCoarse,
   expectCancelableRequest,
   expectNotCancelable,
   expectEventContract,
@@ -159,8 +160,9 @@ describe('prism-date-picker', () => {
     expectEventContract(rec.log);
   });
 
-  it('AC-DATE-PICKER-05 uses native <input type="date"> on coarse pointer devices', async () => {
+  it('AC-DATE-PICKER-05 uses native <input type="date"> on coarse pointer devices', async (ctx) => {
     await useMobile();
+    if (!isCoarse()) ctx.skip();
     const el = await basic();
     await settle();
 

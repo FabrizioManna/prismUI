@@ -55,7 +55,8 @@ function dispatchPaste(el: Element, files: File[]): void {
   const root = part(el, 'form-control');
   const dt = new DataTransfer();
   for (const f of files) dt.items.add(f);
-  const ev = new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: dt });
+  const ev = new Event('paste', { bubbles: true, cancelable: true });
+  Object.defineProperty(ev, 'clipboardData', { value: dt });
   root.dispatchEvent(ev);
 }
 

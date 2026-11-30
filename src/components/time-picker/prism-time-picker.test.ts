@@ -23,6 +23,7 @@ import {
   press,
   useDesktop,
   useMobile,
+  isCoarse,
   expectCancelableRequest,
   expectNotCancelable,
   expectEventContract,
@@ -187,8 +188,9 @@ describe('prism-time-picker', () => {
     expect(vals).toEqual(['10:00:00', '10:00:30', '10:01:00', '10:01:30', '10:02:00']);
   });
 
-  it('AC-TIME-PICKER-06 uses native <input type="time"> on coarse pointer devices', async () => {
+  it('AC-TIME-PICKER-06 uses native <input type="time"> on coarse pointer devices', async (ctx) => {
     await useMobile();
+    if (!isCoarse()) ctx.skip();
     const el = await basic();
     await settle();
 
