@@ -1,6 +1,6 @@
 # Getting started with prismUI 2
 
-> **Status:** draft for prismUI **2.0.0**, which is being rewritten on branch `feat/glassmorphism-framework`. **2.0.0 is not published to npm**: you install it from the Git repository or a local build (see [Install](#1-install)). The version on npm is still **1.1.0**. APIs in this guide follow `architecture.md` v0.3, which is the reference for API names and events; open points are marked **To verify** and collected at the end.
+> **Status:** prismUI **2.0.0** (published on npm as `@fabrizio.manna/prismui@latest`).
 > Coming from 1.x? Read [MIGRATION.md](../MIGRATION.md).
 
 prismUI is a library of standard Web Components built with [Lit](https://lit.dev/), styled as accessible glassmorphism, designed mobile first. Components work in any framework or none.
@@ -23,50 +23,15 @@ prismUI is a library of standard Web Components built with [Lit](https://lit.dev
 
 ## 1. Install
 
-prismUI 2.0.0 is **not published to npm**: `package.json` has `"private": true` on purpose, so `npm publish` is refused. `npm install @fabrizio.manna/prismui` would give you **1.1.0**, the old API. Install 2.0.0 from a local build instead.
-
-Requirements: Node.js **24 or later** (`engines` in `package.json`) to build the library.
-
-### Build the package
+Install `@fabrizio.manna/prismui` and its `lit` peer dependency from npm:
 
 ```bash
-git clone https://github.com/FabrizioManna/prismUI.git
-cd prismUI
-git checkout feat/glassmorphism-framework
-npm install
-npm run build   # vite build + type declarations + Custom Elements Manifest, output in dist/
-npm pack        # creates fabrizio.manna-prismui-2.0.0.tgz (contains only dist/ and package.json)
+npm install @fabrizio.manna/prismui lit
 ```
-
-### Add it to your app
-
-From the tarball (recommended: version and integrity are pinned in your lockfile):
-
-```bash
-npm install /path/to/prismUI/fabrizio.manna-prismui-2.0.0.tgz lit
-```
-
-Or straight from the local folder (`dist/` must already be built; useful while developing prismUI and an app side by side):
-
-```bash
-npm install /path/to/prismUI lit
-```
-
-Either way the package keeps its name, so imports are the same as if it came from a registry: `@fabrizio.manna/prismui/…`.
 
 `lit` (`^3.3.3`) is a **peer dependency**: your app provides it, so only one copy of Lit ends up in your bundle. The package is **ESM only**: use a bundler (Vite, webpack, Angular CLI…) or native ES modules with an import map.
 
-### As a Git dependency
-
-`package.json` has a `prepare` script that builds `dist/`, so npm can install the branch straight from GitHub (npm installs the dev dependencies, runs the build and keeps only the published files):
-
-```bash
-npm install github:FabrizioManna/prismUI#feat/glassmorphism-framework lit
-```
-
-Pin a commit (`#<sha>`) in production: a branch moves.
-
-> **To verify:** (1) The set of entries in `dist/` is still growing: today `src/components/` ships `icon` and `spinner`; the other components land in phases. (2) `architecture.md` §8.7 also plans a `.tgz` attached to a Git release (tag `v2.0.0`, with SHA-256 checksum) and a tagged Git dependency (`#v2.0.0`); there is no release job or tag yet.
+Requirements for building from source: Node.js **24 or later** (`engines` in `package.json`).
 
 ## 2. Load the design tokens
 
@@ -107,8 +72,6 @@ Other ways to import:
 Internal dependencies (for example the spinner inside the button) are registered automatically.
 
 The entry name is the component folder name: the `exports` map resolves `@fabrizio.manna/prismui/<name>` to `dist/components/<name>/define.js` and `…/<name>/class` to the class without registration. `@fabrizio.manna/prismui/core` exports shared types and theme helpers (§5).
-
-> **To verify:** only `icon` and `spinner` are implemented in `src/components/` so far; the other entry names (`button`, `input`, `switch`, `modal`, `textarea`, `file-upload`…) follow the folder names in `architecture.md` §2.1.
 
 ## 4. Page setup
 

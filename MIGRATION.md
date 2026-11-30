@@ -1,6 +1,6 @@
 # Migrating from prismUI 1.x to 2.0.0
 
-> **Status:** draft. prismUI 2.0.0 is a **rewrite from scratch** with breaking changes. The version on npm is **1.1.0** (git tag `v-1.1.0`); **2.0.0 is not published to npm** and is installed from the Git repository or a local build.
+> **Status:** prismUI 2.0.0 is a **rewrite from scratch** with breaking changes, published on npm as `@fabrizio.manna/prismui@2.0.0` (`latest`). The previous release is **1.1.0** (git tag `v-1.1.0`).
 > **Sources:** the 1.x API is taken from the repository history (tag `v-1.1.0`: `package.json`, `src/index.ts`, `src/components/**`, `src/styles/tailwind.css`, old `README.md`). The 2.0 API is taken from `architecture.md` v0.3 (reference for API names, events, event order and `cancelable`), `visual-tokens.md` (tokens) and the working `package.json`. Anything that cannot be grounded in those sources is marked **To verify**.
 
 ## Contents
@@ -22,7 +22,7 @@
 
 | Area | 1.x | 2.0 |
 |---|---|---|
-| Distribution | npm (`npm install @fabrizio.manna/prismui`) | **not on npm**: Git repository / local build (`npm run build` + `npm pack`) |
+| Distribution | npm (`npm install @fabrizio.manna/prismui`) | npm (`npm install @fabrizio.manna/prismui lit`) |
 | Module format | ESM + UMD (`dist/prismui.es.js`, `dist/prismui.umd.js`) | **ESM only**, one entry per component |
 | Lit | regular dependency | **peer dependency** (`lit ^3.3.3`) |
 | Registration | `@customElement` on import, throws if a tag is registered twice | idempotent `define()`; per-component entries; `…/class` entries register nothing |
@@ -36,19 +36,13 @@
 
 ## 2. Package, build and imports
 
-The package name is unchanged: `@fabrizio.manna/prismui`.
-
-**2.0.0 is not on npm.** `package.json` is `"private": true` on purpose, so `npm install @fabrizio.manna/prismui` (or `@latest`) keeps giving you **1.1.0**. Build and install 2.0.0 from the repository (Node.js ≥ 24):
+The package name is unchanged: `@fabrizio.manna/prismui`. Install 2.0.0 alongside its `lit` peer dependency:
 
 ```bash
-git clone https://github.com/FabrizioManna/prismUI.git
-cd prismUI && git checkout feat/glassmorphism-framework
-npm install && npm run build && npm pack
-# in your app (uninstall 1.x first if needed):
-npm install /path/to/prismUI/fabrizio.manna-prismui-2.0.0.tgz lit
+npm install @fabrizio.manna/prismui@^2.0.0 lit
 ```
 
-The package keeps its name, so your imports stay `@fabrizio.manna/prismui/…`. See [docs/getting-started.md](./docs/getting-started.md#1-install).
+See [docs/getting-started.md](./docs/getting-started.md#1-install).
 
 
 **Install Lit yourself.** It moved from `dependencies` to `peerDependencies`, so your app provides the single copy (`lit` in the command above).
@@ -260,7 +254,7 @@ See [docs/glassmorphism-guidelines.md](./docs/glassmorphism-guidelines.md).
 
 ## 9. Upgrade checklist
 
-- [ ] Build 2.0.0 from the repository and install the local build (tarball from `npm pack` or the folder) with `lit` (2.0.0 is not on npm); remove any UMD / `require` usage.
+- [ ] Upgrade to `@fabrizio.manna/prismui@^2.0.0` and install `lit`; remove any UMD / `require` usage.
 - [ ] Import `@fabrizio.manna/prismui/tokens.css` once.
 - [ ] Switch to per-component imports (optional but recommended).
 - [ ] Rename tags: `prism-toggle` → `prism-switch`, `prism-table` → `prism-datatable`, `prism-drawer` → `prism-modal placement="…"`.

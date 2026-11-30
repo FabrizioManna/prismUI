@@ -11,7 +11,7 @@
 
 **PrismUI** is an accessible, mobile-first glassmorphism web component library for admin panels and data-rich dashboards. It is built on standard **Web Components** with [Lit](https://lit.dev/), so it works with Angular, React, Vue, Svelte or plain JavaScript.
 
-> **2.0 in progress.** This branch (`feat/glassmorphism-framework`) is a rewrite from scratch that ships as **2.0.0**, with breaking changes. **2.0.0 is not published to npm**: install it from this repository (see [Installation](#-installation)). The version on npm stays **1.1.0**, with the old API. Upgrading? See [MIGRATION.md](./MIGRATION.md). Items marked **To verify** are still open.
+> **PrismUI 2.0.0** is a rewrite from scratch with breaking changes. Upgrading from 1.x? See [MIGRATION.md](./MIGRATION.md).
 
 ## ✨ Key features
 
@@ -26,30 +26,13 @@
 
 ## 📦 Installation
 
-`package.json` is `"private": true`: 2.0.0 is distributed from Git, not from npm (`npm install @fabrizio.manna/prismui` would install 1.1.0). The simplest way is a Git dependency (a `prepare` script builds `dist/` on install):
+Install PrismUI and its `lit` peer dependency from npm:
 
 ```bash
-npm install github:FabrizioManna/prismUI#feat/glassmorphism-framework lit
+npm install @fabrizio.manna/prismui lit
 ```
 
-Or build the package and install the tarball (Node.js ≥ 24):
-
-```bash
-git clone https://github.com/FabrizioManna/prismUI.git
-cd prismUI
-git checkout feat/glassmorphism-framework
-npm install
-npm run build        # dist/: library, type declarations, Custom Elements Manifest
-npm pack             # fabrizio.manna-prismui-2.0.0.tgz
-```
-
-Then, in your app:
-
-```bash
-npm install /path/to/prismUI/fabrizio.manna-prismui-2.0.0.tgz lit
-```
-
-`lit` is a peer dependency. You can also install the built folder directly (`npm install /path/to/prismUI lit`). Imports are the same either way: `@fabrizio.manna/prismui/…`. Details in [Getting started](./docs/getting-started.md#1-install).
+`lit` is a peer dependency. Details in [Getting started](./docs/getting-started.md#1-install).
 
 
 ## 🚀 Quick start
@@ -92,9 +75,9 @@ Full guide, with a vanilla JS and an Angular example: **[docs/getting-started.md
 | [Migration 1.x → 2.0](./MIGRATION.md) | breaking changes and how to upgrade |
 | Storybook | live examples and API tables generated from the Custom Elements Manifest (published on GitHub Pages) |
 
-## 🧱 Component catalog (2.0 target)
+## 🧱 Component catalog
 
-Planned API from the architecture draft. Components land in phases; check Storybook for what is available.
+All 2.0 components are implemented and documented in Storybook.
 
 ### Form
 - `prism-button`: variants, sizes, loading, icon-only, toggle (`pressed`), link mode, submit/reset.
@@ -105,7 +88,7 @@ Planned API from the architecture draft. Components land in phases; check Storyb
 - `prism-radio-group` + `prism-radio`: default, card and button appearances.
 - `prism-switch`: on/off switch (replaces `prism-toggle`).
 - `prism-slider`: single value or range, marks.
-- `prism-date-picker`, `prism-time-picker`: native picker on touch devices, custom calendar or list otherwise.
+- `prism-calendar`, `prism-date-picker`, `prism-time-picker`: native picker on touch devices, custom calendar or list otherwise.
 - `prism-file-upload`: file picker with drop zone, file list and per-file upload state; it uploads nothing itself (your app does).
 
 ### Data

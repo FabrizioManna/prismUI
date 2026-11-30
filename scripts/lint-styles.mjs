@@ -8,7 +8,9 @@
  */
 import { globSync, readFileSync } from 'node:fs';
 
-const files = globSync('src/**/*.css').filter((f) => !f.startsWith('src/tokens/'));
+const files = globSync('src/**/*.css')
+  .map((f) => f.replaceAll('\\', '/'))
+  .filter((f) => !f.startsWith('src/tokens/'));
 const rules = [
   { re: /(^|[\s"'`])dark:/m, msg: 'Tailwind `dark:` variant' },
   { re: /@custom-variant\s+dark\b/, msg: '`@custom-variant dark`' },

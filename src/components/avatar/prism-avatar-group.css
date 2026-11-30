@@ -1,0 +1,81 @@
+@import '../../styles/theme.css';
+
+:host {
+  --_size: var(--prism-avatar-size, 2.5rem);
+  --_font-size: var(--prism-text-xs);
+  --_overlap: var(--prism-avatar-group-overlap, -0.5rem);
+  --_ring-color: var(--prism-avatar-group-ring-color, var(--prism-surface-opaque-0));
+  --_ring-width: var(--prism-avatar-group-ring-width, 2px);
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+:host([size='xs']) {
+  --_size: 1.5rem;
+  --_font-size: 0.625rem;
+  --_overlap: var(--prism-avatar-group-overlap, -0.375rem);
+}
+
+:host([size='sm']) {
+  --_size: 2rem;
+  --_font-size: var(--prism-text-xs);
+  --_overlap: var(--prism-avatar-group-overlap, -0.45rem);
+}
+
+:host([size='lg']) {
+  --_size: 3rem;
+  --_font-size: var(--prism-text-sm);
+  --_overlap: var(--prism-avatar-group-overlap, -0.625rem);
+}
+
+:host([size='xl']) {
+  --_size: 4rem;
+  --_font-size: var(--prism-text-md);
+  --_overlap: var(--prism-avatar-group-overlap, -0.75rem);
+}
+
+.base {
+  display: inline-flex;
+  align-items: center;
+}
+
+::slotted(*) {
+  --prism-avatar-size: var(--_size);
+  border-radius: var(--prism-radius-full);
+  box-shadow: 0 0 0 var(--_ring-width) var(--_ring-color);
+}
+
+::slotted(*:not(:first-child)) {
+  margin-inline-start: var(--_overlap);
+}
+
+.overflow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  margin-inline-start: var(--_overlap);
+  border-radius: var(--prism-radius-full);
+  border: var(--prism-control-border-width) solid var(--prism-control-border);
+  background: var(--prism-glass-surface-solid-2);
+  color: var(--prism-color-text-primary);
+  box-shadow: 0 0 0 var(--_ring-width) var(--_ring-color);
+  font-size: var(--_font-size);
+  font-weight: var(--prism-weight-semibold);
+  line-height: var(--prism-leading-none);
+  user-select: none;
+}
+
+@media (forced-colors: active) {
+  ::slotted(*) {
+    box-shadow: none;
+  }
+  .overflow {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+}

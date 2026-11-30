@@ -1,0 +1,316 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: block;
+  --_track: var(--prism-slider-track-size, 6px);
+  --_thumb: var(--prism-slider-thumb-size, 20px);
+  --_vertical-h: var(--prism-slider-vertical-height, 12rem);
+}
+
+:host([size='sm']) {
+  --_track: var(--prism-slider-track-size, 4px);
+  --_thumb: var(--prism-slider-thumb-size, 16px);
+}
+
+:host([size='lg']) {
+  --_track: var(--prism-slider-track-size, 8px);
+  --_thumb: var(--prism-slider-thumb-size, 24px);
+}
+
+.form-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prism-space-2);
+  min-inline-size: 0;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--prism-space-2);
+}
+
+.label {
+  font-size: var(--prism-text-sm);
+  font-weight: var(--prism-weight-medium);
+  color: var(--prism-color-text-primary);
+}
+
+.required {
+  color: var(--prism-color-danger);
+  margin-inline-start: var(--prism-space-1);
+}
+
+.value {
+  font-size: var(--prism-text-sm);
+  color: var(--prism-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--prism-target-min);
+  /* Half target-min padding keeps the 44px thumb hit target inside the box at 0% and 100%. */
+  padding-inline: calc(var(--prism-target-min) / 2);
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.control[data-has-mark-labels] {
+  padding-block-end: var(--prism-space-5);
+}
+
+:host([orientation='vertical']) .control {
+  display: inline-flex;
+  justify-content: center;
+  inline-size: var(--prism-target-min);
+  block-size: var(--_vertical-h);
+  min-block-size: var(--_vertical-h);
+  padding-inline: 0;
+  padding-block: calc(var(--prism-target-min) / 2);
+}
+
+:host([orientation='vertical']) .control[data-has-mark-labels] {
+  padding-block-end: calc(var(--prism-target-min) / 2);
+  margin-inline-end: var(--prism-space-8);
+}
+
+:host([disabled]) .control {
+  cursor: not-allowed;
+  opacity: var(--prism-state-disabled-opacity);
+}
+
+:host([readonly]) .control {
+  cursor: default;
+}
+
+.track {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--_track);
+  border-radius: var(--prism-radius-full);
+  background: var(--prism-slider-track-bg, var(--prism-glass-surface-solid-1));
+  border: var(--prism-control-border-width) solid var(--prism-slider-track-border-color, var(--prism-control-border));
+}
+
+:host([orientation='vertical']) .track {
+  inline-size: var(--_track);
+  block-size: 100%;
+}
+
+.form-control[data-invalid] .track {
+  border-color: var(--prism-color-danger);
+}
+
+.range {
+  position: absolute;
+  inset-block: calc(-1 * var(--prism-control-border-width));
+  border-radius: var(--prism-radius-full);
+  background: var(--prism-slider-range-bg, var(--prism-color-primary));
+  pointer-events: none;
+}
+
+:host([orientation='vertical']) .range {
+  inset-block: auto;
+  inset-inline: calc(-1 * var(--prism-control-border-width));
+}
+
+.form-control[data-invalid] .range {
+  background: var(--prism-color-danger);
+}
+
+.thumb {
+  position: absolute;
+  inset-block-start: 50%;
+  display: grid;
+  place-items: center;
+  /* Full hit target (>= 44px on touch, >= 24px on fine pointer). */
+  inline-size: max(var(--prism-target-min), var(--_thumb));
+  block-size: max(var(--prism-target-min), var(--_thumb));
+  translate: -50% -50%;
+  border-radius: var(--prism-radius-full);
+  cursor: grab;
+  z-index: 2;
+}
+
+:host(:dir(rtl)) .thumb {
+  translate: 50% -50%;
+}
+
+:host([orientation='vertical']) .thumb {
+  inset-block-start: auto;
+  inset-inline-start: 50%;
+  translate: -50% 50%;
+}
+
+:host([orientation='vertical']:dir(rtl)) .thumb {
+  translate: 50% 50%;
+}
+
+.thumb[data-active] {
+  cursor: grabbing;
+  z-index: 3;
+}
+
+:host([disabled]) .thumb {
+  cursor: not-allowed;
+}
+
+:host([readonly]) .thumb {
+  cursor: default;
+}
+
+.thumb-visual {
+  box-sizing: border-box;
+  inline-size: var(--_thumb);
+  block-size: var(--_thumb);
+  border-radius: var(--prism-radius-full);
+  background: var(--prism-slider-thumb-bg, var(--prism-surface-opaque-0));
+  border: 2px solid var(--prism-slider-thumb-border-color, var(--prism-color-primary));
+  box-shadow: var(--prism-shadow-1);
+}
+
+.form-control[data-invalid] .thumb-visual {
+  border-color: var(--prism-color-danger);
+}
+
+@media (hover: hover) {
+  :host(:not([disabled]):not([readonly])) .thumb:hover .thumb-visual {
+    border-color: var(--prism-color-primary-hover);
+    box-shadow: var(--prism-shadow-2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thumb-visual {
+    transition:
+      transform var(--prism-duration-fast) var(--prism-ease-standard),
+      border-color var(--prism-duration-fast) var(--prism-ease-standard),
+      box-shadow var(--prism-duration-fast) var(--prism-ease-standard);
+  }
+  .thumb[data-active] .thumb-visual {
+    transform: scale(1.1);
+  }
+}
+
+.thumb:focus {
+  outline: none;
+}
+
+.thumb:focus-visible {
+  outline: var(--prism-focus-ring-width) solid var(--prism-focus-ring-outer);
+  outline-offset: var(--prism-focus-ring-offset);
+  box-shadow: 0 0 0 var(--prism-focus-ring-width) var(--prism-focus-ring-inner);
+}
+
+.marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mark {
+  position: absolute;
+  inset-block-start: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  translate: -50% -50%;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 1;
+}
+
+:host(:dir(rtl)) .mark {
+  translate: 50% -50%;
+}
+
+:host([orientation='vertical']) .mark {
+  inset-block-start: auto;
+  inset-inline-start: 50%;
+  flex-direction: row;
+  translate: -50% 50%;
+}
+
+:host([orientation='vertical']:dir(rtl)) .mark {
+  translate: 50% 50%;
+}
+
+.mark-tick {
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: var(--prism-radius-full);
+  background: var(--prism-control-border);
+}
+
+.mark[data-active] .mark-tick {
+  background: var(--prism-color-primary-on);
+}
+
+.mark-label {
+  position: absolute;
+  inset-block-start: calc(var(--_thumb) / 2 + var(--prism-space-2));
+  white-space: nowrap;
+  font-size: var(--prism-text-xs);
+  color: var(--prism-color-text-secondary);
+}
+
+:host([orientation='vertical']) .mark-label {
+  inset-block-start: 50%;
+  inset-inline-start: calc(var(--_thumb) / 2 + var(--prism-space-2));
+  translate: 0 -50%;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prism-space-1);
+  font-size: var(--prism-text-sm);
+}
+
+.help {
+  color: var(--prism-color-text-secondary);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--prism-space-1);
+  color: var(--prism-color-danger);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (forced-colors: active) {
+  .track {
+    border-color: ButtonText;
+    background: Canvas;
+  }
+  .range {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .thumb-visual {
+    background: ButtonFace;
+    border-color: ButtonText;
+    box-shadow: none;
+  }
+  .thumb[data-active] .thumb-visual,
+  .thumb:focus-visible .thumb-visual {
+    border-color: Highlight;
+  }
+  :host([disabled]) .track,
+  :host([disabled]) .thumb-visual {
+    border-color: GrayText;
+  }
+  :host([disabled]) .range {
+    background: GrayText;
+  }
+}

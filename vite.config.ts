@@ -4,7 +4,10 @@ import { globSync, readFileSync } from 'node:fs';
 
 /** One entry per component (`src/components/<name>/define.ts`), plus the all-in and core entries. */
 const componentEntries = Object.fromEntries(
-  globSync('src/components/*/define.ts').map((file) => [file.slice('src/'.length, -'.ts'.length), file]),
+  globSync('src/components/*/define.ts').map((file) => {
+    const normalized = file.replaceAll('\\', '/');
+    return [normalized.slice('src/'.length, -'.ts'.length), normalized];
+  }),
 );
 
 /** Publishes the light-DOM token stylesheet as `dist/tokens/prism-tokens.css` (the only public CSS). */

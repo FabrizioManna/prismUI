@@ -1,0 +1,81 @@
+@import '../../styles/theme.css';
+
+:host {
+  --_color: var(--prism-divider-color, var(--prism-control-border-disabled));
+  --_thickness: var(--prism-divider-thickness, 1px);
+  --_spacing: var(--prism-divider-spacing, var(--prism-space-4));
+  --_gap: var(--prism-divider-gap, var(--prism-space-3));
+  display: block;
+  margin-block: var(--_spacing);
+}
+
+:host([spacing='none']) {
+  --_spacing: var(--prism-divider-spacing, var(--prism-space-0));
+}
+
+:host([spacing='sm']) {
+  --_spacing: var(--prism-divider-spacing, var(--prism-space-2));
+}
+
+:host([spacing='lg']) {
+  --_spacing: var(--prism-divider-spacing, var(--prism-space-6));
+}
+
+:host([orientation='vertical']) {
+  display: inline-flex;
+  align-self: stretch;
+  margin-block: 0;
+  margin-inline: var(--_spacing);
+  min-block-size: 1em;
+}
+
+.base {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  gap: var(--_gap);
+}
+
+:host([orientation='vertical']) .base {
+  inline-size: auto;
+  block-size: 100%;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.line {
+  flex: 1 1 0%;
+  border-block-start: var(--_thickness) solid var(--_color);
+}
+
+:host([orientation='vertical']) .line {
+  inline-size: 0;
+  block-size: 100%;
+  border-block-start: 0;
+  border-inline-start: var(--_thickness) solid var(--_color);
+}
+
+:host([align='start']) .line-start {
+  flex: 0 0 var(--prism-space-4);
+}
+
+:host([align='end']) .line-end {
+  flex: 0 0 var(--prism-space-4);
+}
+
+.label {
+  flex: none;
+  color: var(--prism-color-text-muted);
+  font-size: var(--prism-text-xs);
+  font-weight: var(--prism-weight-medium);
+  line-height: var(--prism-leading-tight);
+}
+
+@media (forced-colors: active) {
+  .line {
+    border-color: CanvasText;
+  }
+  .label {
+    color: CanvasText;
+  }
+}

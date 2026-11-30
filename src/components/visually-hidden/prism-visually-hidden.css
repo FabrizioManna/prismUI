@@ -1,0 +1,31 @@
+@import '../../styles/theme.css';
+
+:host(:not([focusable])),
+:host([focusable]:not(:focus-within):not(:focus)) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:host([focusable]:focus-within),
+:host([focusable]:focus) {
+  position: static;
+  display: inline-block;
+  inline-size: auto;
+  block-size: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+
+.base {
+  display: contents;
+}

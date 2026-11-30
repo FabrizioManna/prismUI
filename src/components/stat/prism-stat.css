@@ -1,0 +1,100 @@
+@import '../../styles/theme.css';
+
+:host {
+  display: block;
+}
+
+.base {
+  display: flex;
+  flex-direction: column;
+  gap: var(--prism-space-2);
+  padding: var(--prism-stat-padding, var(--prism-space-4));
+  border-radius: var(--prism-stat-radius, var(--prism-radius-xl));
+  border: var(--prism-control-border-width) solid var(--prism-stat-border, var(--prism-glass-border));
+  background: var(--prism-stat-bg, var(--prism-glass-surface-solid-1));
+  backdrop-filter: blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--prism-glass-blur-md)) saturate(var(--prism-glass-saturate));
+  box-shadow: var(--prism-stat-shadow, var(--prism-shadow-2)), var(--prism-effect-highlight);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--prism-space-2);
+}
+
+.label {
+  color: var(--prism-color-text-secondary);
+  font-size: var(--prism-text-sm);
+  font-weight: var(--prism-weight-medium);
+  line-height: var(--prism-leading-snug);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--prism-color-text-muted);
+  flex: none;
+}
+
+.value-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--prism-space-2);
+}
+
+.value {
+  color: var(--prism-color-text-primary);
+  font-size: var(--prism-text-2xl);
+  font-weight: var(--prism-weight-bold);
+  line-height: var(--prism-leading-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--prism-space-1);
+  padding-block: 0.125rem;
+  padding-inline: var(--prism-space-2);
+  border-radius: var(--prism-radius-full);
+  font-size: var(--prism-text-xs);
+  font-weight: var(--prism-weight-semibold);
+  line-height: var(--prism-leading-tight);
+  background: var(--prism-glass-surface-solid-2);
+  color: var(--prism-color-text-secondary);
+}
+
+.delta[data-sentiment='positive'] {
+  background: var(--prism-color-success-subtle);
+  color: var(--prism-color-success-on-subtle);
+}
+
+.delta[data-sentiment='negative'] {
+  background: var(--prism-color-danger-subtle);
+  color: var(--prism-color-danger-on-subtle);
+}
+
+.trend-icon {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  flex: none;
+}
+
+.description {
+  margin: 0;
+  color: var(--prism-color-text-muted);
+  font-size: var(--prism-text-xs);
+  line-height: var(--prism-leading-normal);
+}
+
+@media (forced-colors: active) {
+  .delta {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+}

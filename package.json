@@ -1,7 +1,9 @@
 {
   "name": "@fabrizio.manna/prismui",
   "version": "2.0.0",
-  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "PrismUI: an accessible, mobile-first glassmorphism web component framework built with Lit, Tailwind CSS and Vite.",
   "type": "module",
   "exports": {
