@@ -560,14 +560,19 @@ describe('prism-datatable · P2/P3 acceptance and a11y (table mode)', () => {
   it('DT-LIVE-01 results count: after a filter/search change applied by the owner, "N risultati" is announced once, ~500 ms after the last update', async () => {
     const spy = vi.spyOn(PrismAnnouncer, 'announce');
     const el = await mountTable({ attrs: 'global-search' });
-    await setProps(el, { search: 'a' });
-    await wait(200);
-    await setProps(el, { rows: PAGE1.slice(0, 2), totalRows: 7 });
-    await wait(350);
-    expect(spy.mock.calls.filter((c) => /risultat/.test(String(c[0]))).length, 'announced before 500 ms of quiet').toBe(0);
-    await wait(300);
-    const msgs = spy.mock.calls.map((c) => String(c[0])).filter((m) => /risultat/.test(m));
-    expect(msgs).toEqual(['7 risultati']);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      await setProps(el, { search: 'a' });
+      vi.advanceTimersByTime(200);
+      await setProps(el, { rows: PAGE1.slice(0, 2), totalRows: 7 });
+      vi.advanceTimersByTime(499);
+      expect(spy.mock.calls.filter((c) => /risultat/.test(String(c[0]))).length, 'announced before 500 ms of quiet').toBe(0);
+      vi.advanceTimersByTime(1);
+      const msgs = spy.mock.calls.map((c) => String(c[0])).filter((m) => /risultat/.test(m));
+      expect(msgs).toEqual(['7 risultati']);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('DT-LIVE-02 (ux-spec §3.1 Paginazione) when `page` really changes "Pagina 2 di 3" is announced', async () => {
